@@ -1,0 +1,30 @@
+[
+  {
+    "label": "Five L",
+    "adapter": "Java",
+    "request": "launch",
+    "mainClass": "com.robertimpey.springbootexp.SpringBootExpApplication",
+    "projectName": "SpringBootExp",
+    "args": "fivel",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "env": {
+      "DATA": "/home/robert/data"
+    }
+  },
+  {
+    "label": "SpringBootExpApplication",
+    "adapter": "Java",
+    "request": "launch",
+    "mainClass": "com.robertimpey.springbootexp.SpringBootExpApplication",
+    "projectName": "SpringBootExp",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Attach to JVM (port 5005)",
+    "adapter": "Java",
+    "request": "attach",
+    "hostName": "localhost",
+    "port": 5005,
+    "projectName": "SpringBootExp"
+  }
+]
