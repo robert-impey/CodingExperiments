@@ -1,4 +1,4 @@
-package com.robertimpey.SubArrays;
+package com.robertimpey.springbootexp.subarrays;
 
 import org.junit.jupiter.api.Test;
 
