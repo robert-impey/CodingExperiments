@@ -4,11 +4,11 @@ import java.util.concurrent.Callable;
 
 import picocli.CommandLine.Command;
 
-@Command(name = "subcommands", subcommands = { FiveLCommand.class}, mixinStandardHelpOptions = true, description = "Subcommands for Java Experiments.")
+@Command(name = "subcommands", subcommands = { FiveLCommand.class, BinarySearchCommand.class }, mixinStandardHelpOptions = true, description = "Subcommands for Java Experiments.")
 public class SubcommandsClasses implements Callable<Integer> {
     @Override
     public Integer call() throws Exception {
-        System.out.println("Subcommand needed: 'fivel'");
+        System.out.println("Subcommand needed: 'fivel', 'binary-search'");
         return 0;
     }
 }
