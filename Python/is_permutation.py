@@ -15,7 +15,6 @@ def is_permutation(a, b):
 def test_permutations():
     tests = [
         ("a", "a", True),
-        ("a", "a", True),
         ("aa", "aa", True),
         ("ab", "ab", True),
         ("ab", "ba", True),
