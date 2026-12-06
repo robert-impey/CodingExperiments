@@ -1,7 +1,5 @@
 # See https://leetcode.com/problems/convert-doubly-linked-list-to-array-i/
 
-from typing import List, Optional
-
 
 # Definition for a Node.
 class Node:
@@ -12,17 +10,12 @@ class Node:
 
 
 class Solution:
-    def toArray(self, root: "Optional[Node]") -> List[int]:
+    def toArray(self, root: Node | None) -> list[int]:
         answer = []
 
         current = root
-        while True:
-            if current:
-                answer.append(current.val)
+        while current:
+            answer.append(current.val)
+            current = current.next
 
-            next_node = current.next
-
-            if next_node is None:
-                return answer
-
-            current = next_node
+        return answer

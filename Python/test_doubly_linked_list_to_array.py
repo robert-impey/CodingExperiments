@@ -2,7 +2,7 @@
 
 import unittest
 
-from doubly_linked_list_to_array import Solution, Node
+from doubly_linked_list_to_array import Node, Solution
 
 
 class TestDoublyLinkedListToArray(unittest.TestCase):
