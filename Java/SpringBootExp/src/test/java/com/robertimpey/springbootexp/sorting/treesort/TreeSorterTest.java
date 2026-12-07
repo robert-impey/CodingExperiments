@@ -2,6 +2,7 @@
 package com.robertimpey.springbootexp.sorting.treesort;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.Arrays;
@@ -99,7 +100,7 @@ class TreeSorterTest {
     // Null input (expected failure)
     @Test
     void rejectsNullInput() {
-        assertThrows(NullPointerException.class, () -> treeSorter.sort(null));
+        assertNotNull(assertThrows(NullPointerException.class, () -> treeSorter.sort(null)));
     }
 
     // Single-element array with duplicate root value
