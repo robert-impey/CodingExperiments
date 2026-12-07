@@ -1,10 +1,9 @@
 [
   {
-    "label": "Five L",
+    "label": "Five L | Linux",
     "adapter": "Java",
     "request": "launch",
     "mainClass": "com.robertimpey.springbootexp.SpringBootExpApplication",
-    "projectName": "SpringBootExp",
     "args": "fivel",
     "cwd": "$ZED_WORKTREE_ROOT",
     "env": {
@@ -12,11 +11,21 @@
     }
   },
   {
+    "label": "Five L | Darwin",
+    "adapter": "Java",
+    "request": "launch",
+    "mainClass": "com.robertimpey.springbootexp.SpringBootExpApplication",
+    "args": "fivel",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "env": {
+      "DATA": "/Users/robert/Library/CloudStorage/OneDrive-Personal/data"
+    }
+  },
+  {
     "label": "SpringBootExpApplication",
     "adapter": "Java",
     "request": "launch",
     "mainClass": "com.robertimpey.springbootexp.SpringBootExpApplication",
-    "projectName": "SpringBootExp",
     "cwd": "$ZED_WORKTREE_ROOT"
   },
   {
@@ -24,7 +33,6 @@
     "adapter": "Java",
     "request": "attach",
     "hostName": "localhost",
-    "port": 5005,
-    "projectName": "SpringBootExp"
+    "port": 5005
   }
 ]
