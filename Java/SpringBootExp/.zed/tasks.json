@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Debug $ZED_CUSTOM_java_class_name#$ZED_CUSTOM_java_method_name (port 5005)",
+    "command": "package=\"${ZED_CUSTOM_java_package_name:-}\"; outer=\"${ZED_CUSTOM_java_outer_class_name:-}\"; inner=\"$ZED_CUSTOM_java_class_name\"; method=\"$ZED_CUSTOM_java_method_name\"; sep=\"$\"; if [ -n \"$outer\" ]; then c=\"$outer$sep$inner\"; else c=\"$inner\"; fi; if [ -n \"$package\" ]; then fqc=\"$package.$c\"; else fqc=\"$c\"; fi; [ -f ./mvnw ] && CMD=\"./mvnw\" || CMD=\"mvn\"; $CMD test -Dtest=\"$fqc#$method\" -Dmaven.surefire.debug",
+    "use_new_terminal": false,
+    "reveal": "always",
+    "tags": [
+      "java-test-method",
+      "java-test-method-nested"
+    ],
+    "shell": {
+      "with_arguments": {
+        "program": "/bin/sh",
+        "args": [
+          "-c"
+        ]
+      }
+    }
+  },
+  {
+    "label": "Debug test class $ZED_CUSTOM_java_class_name (port 5005)",
+    "command": "package=\"${ZED_CUSTOM_java_package_name:-}\"; outer=\"${ZED_CUSTOM_java_outer_class_name:-}\"; inner=\"$ZED_CUSTOM_java_class_name\"; sep=\"$\"; if [ -n \"$outer\" ]; then c=\"$outer$sep$inner\"; else c=\"$inner\"; fi; if [ -n \"$package\" ]; then fqc=\"$package.$c\"; else fqc=\"$c\"; fi; [ -f ./mvnw ] && CMD=\"./mvnw\" || CMD=\"mvn\"; $CMD test -Dtest=\"$fqc\" -Dmaven.surefire.debug",
+    "use_new_terminal": false,
+    "reveal": "always",
+    "tags": [
+      "java-test-class",
+      "java-test-class-nested"
+    ],
+    "shell": {
+      "with_arguments": {
+        "program": "/bin/sh",
+        "args": [
+          "-c"
+        ]
+      }
+    }
+  }
+]
