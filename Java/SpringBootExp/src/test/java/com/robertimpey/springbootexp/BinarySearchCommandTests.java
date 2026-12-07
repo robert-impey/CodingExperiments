@@ -42,4 +42,10 @@ class BinarySearchCommandTests {
         int exitCode = new CommandLine(new SubcommandsClasses()).execute("binary-search");
         assertEquals(0, exitCode);
     }
+
+    @Test
+    void treeSortSubcommandExecutesSuccessfully() {
+        int exitCode = new CommandLine(new SubcommandsClasses()).execute("tree-sort");
+        assertEquals(0, exitCode);
+    }
 }
