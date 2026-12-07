@@ -2,7 +2,7 @@
   "profiles": {
     "StressTest": {
       "commandName": "Project",
-      "commandLineArgs": "--algorithm heap --size 1000"
+      "commandLineArgs": "--algorithm bubble --size 1000 --runs 15000"
     }
   }
 }
