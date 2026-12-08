@@ -1,4 +1,3 @@
-
 package com.robertimpey.springbootexp.sorting.treesort;
 
 import java.util.ArrayList;
@@ -6,6 +5,7 @@ import java.util.List;
 import java.util.Stack;
 
 public class Tree {
+
     private final int value;
     private Tree left;
     private Tree right;
@@ -18,12 +18,12 @@ public class Tree {
      * If `value > other`, go left; otherwise, go right.
      */
     public void add(int other) {
-        if (value > other) { // smaller -> left side
-            if (left == null)
-                left = new Tree(other);
-            else
-                left.add(other);
-        } else if (right == null) { // equal or larger and right empty => insert here
+        if (value > other) {
+            // smaller -> left side
+            if (left == null) left = new Tree(other);
+            else left.add(other);
+        } else if (right == null) {
+            // equal or larger and right empty => insert here
             right = new Tree(other);
         } else {
             right.add(other); // otherwise recurse on the right subtree

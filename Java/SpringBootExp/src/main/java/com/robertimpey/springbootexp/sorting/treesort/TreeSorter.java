@@ -1,7 +1,7 @@
-
 package com.robertimpey.springbootexp.sorting.treesort;
 
 public class TreeSorter {
+
     /** Sorts the given integer array by inserting each element into a binary search tree and then traversing it in order.
      *
      * @param unsorted the input array (may be empty)
@@ -20,7 +20,7 @@ public class TreeSorter {
         int[] sorted = new int[unsorted.length];
         int index = 0;
         // In‑order traversal yields ascending order
-        for (int num : tree.traverse()) { 
+        for (int num : tree.traverse()) {
             sorted[index++] = num;
         }
         return sorted;

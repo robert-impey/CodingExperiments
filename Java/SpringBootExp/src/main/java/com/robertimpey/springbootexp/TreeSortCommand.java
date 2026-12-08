@@ -1,16 +1,20 @@
 package com.robertimpey.springbootexp;
 
-import java.util.concurrent.Callable;
-
 import com.robertimpey.springbootexp.sorting.treesort.TreeSorter;
+import java.util.concurrent.Callable;
 import picocli.CommandLine.Command;
 
-@Command(name = "tree-sort", aliases = {"treesort"}, mixinStandardHelpOptions = true, description = "The Tree Sort Experiment")
+@Command(
+    name = "tree-sort",
+    aliases = { "treesort" },
+    mixinStandardHelpOptions = true,
+    description = "The Tree Sort Experiment"
+)
 public class TreeSortCommand implements Callable<Integer> {
 
     @Override
     public Integer call() {
-        int[] unsorted = {9, 3, 4, 7, 8, 2, 1, 6, 5};
+        int[] unsorted = { 9, 3, 4, 7, 8, 2, 1, 6, 5 };
         int[] sorted = new TreeSorter().sort(unsorted);
 
         for (int num : sorted) {
