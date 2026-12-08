@@ -1,0 +1,15 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Maven Wrapper: compile",
+            "type": "process",
+            "command": "${workspaceFolder}/mvnw",
+            "args": ["-q", "compile"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

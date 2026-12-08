@@ -25,6 +25,15 @@
             "mainClass": "com.robertimpey.springbootexp.SpringBootExpApplication",
             "projectName": "SpringBootExp",
              "args": "fivel"
+        },
+        {
+            "type": "java",
+            "name": "GCD (48, 18)",
+            "request": "launch",
+            "mainClass": "com.robertimpey.springbootexp.SpringBootExpApplication",
+            "projectName": "SpringBootExp",
+            "args": ["gcd", "-a", "48", "-b", "18"],
+            "preLaunchTask": "Maven Wrapper: compile"
         }
     ]
 }

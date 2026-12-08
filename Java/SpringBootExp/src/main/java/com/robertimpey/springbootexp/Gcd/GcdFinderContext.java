@@ -2,7 +2,7 @@
  * To change this template, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.robertimpey.Gcd;
+package com.robertimpey.springbootexp.Gcd;
 
 /**
  * @author Robert
@@ -18,7 +18,7 @@ public class GcdFinderContext {
         if (a < 1 || b < 1) {
             throw new IllegalArgumentException();
         }
-
+        
         return this.gcdFinder.findGcd(a, b);
     }
 }
