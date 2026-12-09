@@ -1,11 +1,11 @@
 {
   "name": "lan-llm-delegate",
   "displayName": "LAN LM Studio Delegate",
-  "description": "Offload legacy code modernization, file transformations, and batch tasks to local LM Studio servers (ladice & qalhata) with local build/test verification to minimize cloud token costs.",
+  "description": "Offload legacy code modernization, file transformations, and batch tasks to local LM Studio servers (ladice, qalhata & iset) with local build/test verification to minimize cloud token costs.",
   "version": "0.1.0",
   "suggestedPrompts": [
-    "List available models on ladice and qalhata",
+    "List available models on ladice, qalhata, and iset",
     "Modernize a legacy VB.Net file to C# using ladice and verify with dotnet build",
-    "Batch-migrate a list of legacy projects across ladice and qalhata"
+    "Batch-migrate a list of legacy projects across ladice, qalhata, and iset"
   ]
 }

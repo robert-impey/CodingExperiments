@@ -22,14 +22,14 @@ TOOLS: list[dict[str, Any]] = [
         "name": "lan_list_models",
         "description": (
             "List available and loaded models on your LAN LM Studio hosts "
-            "(ladice: google/gemma-4-e4b, qalhata: ibm-granite-4-1-8b)."
+            "(ladice: google/gemma-4-e4b, qalhata: ibm-granite-4-1-8b, iset: coder-lfm3-1.7b-qwen4-max)."
         ),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "host": {
                     "type": "string",
-                    "description": "Host alias ('all', 'ladice', 'qalhata') or http(s)://.../v1 URL.",
+                    "description": "Host alias ('all', 'ladice', 'qalhata', 'iset') or http(s)://.../v1 URL.",
                     "default": "all",
                 }
             },
@@ -38,7 +38,7 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "lan_ask",
         "description": (
-            "Send a prompt to a LAN LM Studio model (ladice or qalhata) for analysis, "
+            "Send a prompt to a LAN LM Studio model (ladice, qalhata, or iset) for analysis, "
             "summarization, code review, or drafting without spending cloud tokens on generation."
         ),
         "inputSchema": {
@@ -47,7 +47,7 @@ TOOLS: list[dict[str, Any]] = [
                 "prompt": {"type": "string", "description": "User prompt to send."},
                 "host": {
                     "type": "string",
-                    "description": "Target host ('ladice', 'qalhata', or URL). Default: 'ladice'.",
+                    "description": "Target host ('ladice', 'qalhata', 'iset', or URL). Default: 'ladice'.",
                     "default": "ladice",
                 },
                 "model": {
@@ -66,7 +66,7 @@ TOOLS: list[dict[str, Any]] = [
         "name": "lan_transform_file",
         "description": (
             "Low-cloud-cost file modernization: reads input_path locally, runs the transformation "
-            "on ladice or qalhata, writes output_path locally, and optionally runs verify_cmd "
+            "on ladice, qalhata, or iset, writes output_path locally, and optionally runs verify_cmd "
             "(e.g., 'dotnet build') with automatic local error-fix retries. Returns only a compact summary."
         ),
         "inputSchema": {
@@ -77,7 +77,7 @@ TOOLS: list[dict[str, Any]] = [
                 "instruction": {"type": "string", "description": "Transformation/modernization instructions."},
                 "host": {
                     "type": "string",
-                    "description": "Target host ('ladice', 'qalhata', or URL). Default: 'ladice'.",
+                    "description": "Target host ('ladice', 'qalhata', 'iset', or URL). Default: 'ladice'.",
                     "default": "ladice",
                 },
                 "model": {"type": "string", "description": "Optional model ID override.", "default": ""},
@@ -121,7 +121,7 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "lan_batch_transform",
         "description": (
-            "Run multiple lan_transform_file tasks concurrently across ladice and qalhata "
+            "Run multiple lan_transform_file tasks concurrently across ladice, qalhata, and iset "
             "(host='auto' round-robins across hosts; each host has 4 slots). "
             "Ideal for overnight/low-cloud-cost legacy code migration."
         ),
@@ -135,8 +135,8 @@ TOOLS: list[dict[str, Any]] = [
                 },
                 "max_workers": {
                     "type": "integer",
-                    "description": "Concurrent worker threads across hosts (1-8). Default: 4.",
-                    "default": 4,
+                    "description": "Concurrent worker threads across hosts (1-12). Default: 6.",
+                    "default": 6,
                 },
                 "continue_on_error": {"type": "boolean", "default": True},
             },

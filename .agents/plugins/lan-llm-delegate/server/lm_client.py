@@ -26,6 +26,12 @@ DEFAULT_HOSTS: dict[str, dict[str, Any]] = {
         "slots": 4,
         "ctx": 32768,
     },
+    "iset": {
+        "base_url": "http://iset.robertimpey.com:1234/v1",
+        "default_model": "coder-lfm3-1.7b-qwen4-max",
+        "slots": 4,
+        "ctx": 262144,
+    },
 }
 
 _THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)

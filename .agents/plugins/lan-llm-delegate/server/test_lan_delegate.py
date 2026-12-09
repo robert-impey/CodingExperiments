@@ -38,6 +38,11 @@ class TestLmClient(unittest.TestCase):
         self.assertEqual(url2, "http://qalhata.robertimpey.com:1234/v1")
         self.assertEqual(model2, "qwen4-35b-a3b")
 
+        label_iset, url_iset, model_iset = lm_client.resolve_host("iset")
+        self.assertEqual(label_iset, "iset")
+        self.assertEqual(url_iset, "http://iset.robertimpey.com:1234/v1")
+        self.assertEqual(model_iset, "coder-lfm3-1.7b-qwen4-max")
+
         label3, url3, _ = lm_client.resolve_host("http://192.168.1.50:1234/v1/", "m1")
         self.assertEqual(url3, "http://192.168.1.50:1234/v1")
 
@@ -95,7 +100,7 @@ class TestLmClient(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             tasks = []
-            for i in range(4):
+            for i in range(6):
                 s = tmp_path / f"in_{i}.txt"
                 s.write_text(f"input {i}", encoding="utf-8")
                 tasks.append(
@@ -121,12 +126,15 @@ class TestLmClient(unittest.TestCase):
                 }
 
             with mock.patch.object(lm_client, "chat_completion", side_effect=fake_chat):
-                summary = lm_client.batch_transform(tasks, max_workers=2)
+                summary = lm_client.batch_transform(tasks, max_workers=3)
 
-            self.assertEqual(summary["total"], 4)
-            self.assertEqual(summary["ok"], 4)
+            self.assertEqual(summary["total"], 6)
+            self.assertEqual(summary["ok"], 6)
             self.assertEqual(summary["failed"], 0)
-            self.assertEqual(sorted(seen_hosts), ["ladice", "ladice", "qalhata", "qalhata"])
+            self.assertEqual(
+                sorted(seen_hosts),
+                ["iset", "iset", "ladice", "ladice", "qalhata", "qalhata"],
+            )
 
 
 class TestMcpServer(unittest.TestCase):
