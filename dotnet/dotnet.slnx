@@ -102,5 +102,6 @@
     <Project Path="VB/IntegerSequences/IntegerSequences.vbproj" />
     <Project Path="VB/PoliteNumbers/PoliteNumbers.vbproj" />
     <Project Path="VB/StringLength/StringLength.vbproj" />
+    <Project Path="VB/Greeter/Greeter.vbproj" />
   </Folder>
 </Solution>
