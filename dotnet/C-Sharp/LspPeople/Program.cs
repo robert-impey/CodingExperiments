@@ -57,9 +57,9 @@ internal class Program
         }
 
         // Using collection expressions and DateOnly for initialization
-        List<PersonWithAgeV2> peopleWithAgesV2 = new() { 
-            new PersonWithAgeFromYearsV2 { Name = "Eddy", YearsOld = 36 }, 
-            new PersonWithDateOfBirthV2 { Name = "Frank", DateOfBirth = new DateOnly(1998, 5, 23) } 
+        List<PersonWithAgeV2> peopleWithAgesV2 = new() {
+            new PersonWithAgeFromYearsV2 { Name = "Eddy", YearsOld = 36 },
+            new PersonWithDateOfBirthV2 { Name = "Frank", DateOfBirth = new DateOnly(1998, 5, 23) }
         };
 
         foreach (var personWithAge in peopleWithAgesV2)
