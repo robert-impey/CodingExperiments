@@ -105,5 +105,6 @@
     <Project Path="VB/PoliteNumbers/PoliteNumbers.vbproj" />
     <Project Path="VB/StringLength/StringLength.vbproj" />
     <Project Path="VB/Greeter/Greeter.vbproj" />
+    <Project Path="VB/WhileLoops/WhileLoops.vbproj" />
   </Folder>
 </Solution>
