@@ -118,5 +118,6 @@
     <Project Path="VB/Greeter/Greeter.vbproj" />
     <Project Path="VB/WhileLoops/WhileLoops.vbproj" />
     <Project Path="VB/GenericsInLists/GenericsInLists.vbproj" />
+    <Project Path="VB/IntSet/IntSet.vbproj" />
   </Folder>
 </Solution>
