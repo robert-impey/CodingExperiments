@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>CSC2</RootNamespace>
+    <AssemblyName>CSC2</AssemblyName>
+    <StartupObject>CSC2.Module1</StartupObject>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>On</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <PlatformTarget>x86</PlatformTarget>
+
+    <!-- Assembly Metadata Migration -->
+    <AssemblyTitle>CSC2</AssemblyTitle>
+    <Product>CSC2</Product>
+    <Copyright>Copyright ©  2012</Copyright>
+    <Version>1.0.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.InteropServices.ComVisibleAttribute">
+      <_Parameter1>false</_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.InteropServices.GuidAttribute">
+      <_Parameter1>f978bfe2-a56b-4aaf-bb70-6d37df88d937</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>

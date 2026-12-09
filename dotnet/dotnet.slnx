@@ -107,6 +107,7 @@
     <Project Path="F-Sharp/Selection/Selection.fsproj" />
   </Folder>
   <Folder Name="/VB/">
+    <Project Path="VB/CSC2/CSC2.vbproj" />
     <Project Path="VB/12DaysOfChristmas/12DaysOfChristmas.vbproj" />
     <Project Path="VB/BooleanConversions/BooleanConversions.vbproj" />
     <Project Path="VB/BranchingConversation/BranchingConversation.vbproj" />
