@@ -121,5 +121,6 @@
     <Project Path="VB/WhileLoops/WhileLoops.vbproj" />
     <Project Path="VB/GenericsInLists/GenericsInLists.vbproj" />
     <Project Path="VB/IntSet/IntSet.vbproj" />
+    <Project Path="VB/DirectorySearching/DirectorySearching.vbproj" />
   </Folder>
 </Solution>

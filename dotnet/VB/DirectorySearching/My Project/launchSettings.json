@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "DirectorySearching": {
+      "commandName": "Project",
+      "commandLineArgs": "..\\..\\.. *.vb"
+    }
+  }
+}
