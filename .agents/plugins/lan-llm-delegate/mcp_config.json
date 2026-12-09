@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "lan-llm-delegate": {
+      "command": "python",
+      "args": [
+        "-u",
+        "c:/Users/rober/code/CodingExperiments/.agents/plugins/lan-llm-delegate/server/mcp_server.py"
+      ]
+    }
+  }
+}
