@@ -251,6 +251,8 @@ def transform_file(
     dst = Path(output_path)
     dst.parent.mkdir(parents=True, exist_ok=True)
     source_text = src.read_text(encoding="utf-8", errors="replace")
+    original_dst_bytes: bytes | None = dst.read_bytes() if dst.is_file() else None
+    in_place = src.resolve() == dst.resolve()
 
     default_system = (
         "You are a careful code modernization assistant. Follow the user's instructions "
@@ -281,82 +283,107 @@ def transform_file(
     used_host = host
     used_model = model
 
-    for attempt in range(1, attempts_limit + 1):
-        active_host = host
-        active_model = model
-        if attempt == attempts_limit and (fallback_host or fallback_model):
-            active_host = fallback_host or host
-            active_model = fallback_model or model
+    try:
+        for attempt in range(1, attempts_limit + 1):
+            active_host = host
+            active_model = model
+            if attempt == attempts_limit and (fallback_host or fallback_model):
+                active_host = fallback_host or host
+                active_model = fallback_model or model
 
-        result = chat_completion(
-            messages=messages,
-            host=active_host,
-            model=active_model,
-            temperature=temperature,
-            max_tokens=max_tokens,
-            timeout_seconds=timeout_seconds,
-        )
-        used_host = result["host"]
-        used_model = result["model"]
-        usage = result.get("usage") or {}
-        total_prompt_tokens += int(usage.get("prompt_tokens") or 0)
-        total_completion_tokens += int(usage.get("completion_tokens") or 0)
-
-        generated = (
-            extract_code_block(result["content"])
-            if extract_code
-            else (result["content"].rstrip() + "\n")
-        )
-        dst.write_text(generated, encoding="utf-8")
-
-        if not verify_cmd.strip():
-            return {
-                "status": "ok",
-                "host": used_host,
-                "model": used_model,
-                "input_path": str(src),
-                "output_path": str(dst),
-                "attempts": attempt,
-                "verified": False,
-                "output_lines": len(generated.splitlines()),
-                "usage": {
-                    "prompt_tokens": total_prompt_tokens,
-                    "completion_tokens": total_completion_tokens,
-                },
-            }
-
-        rc, verify_out = _run_verify(verify_cmd, cwd)
-        last_verify_rc = rc
-        last_verify_output = verify_out
-        if rc == 0:
-            return {
-                "status": "ok",
-                "host": used_host,
-                "model": used_model,
-                "input_path": str(src),
-                "output_path": str(dst),
-                "attempts": attempt,
-                "verified": True,
-                "output_lines": len(generated.splitlines()),
-                "usage": {
-                    "prompt_tokens": total_prompt_tokens,
-                    "completion_tokens": total_completion_tokens,
-                },
-            }
-
-        if attempt < attempts_limit:
-            trimmed_err = verify_out[-6000:] if len(verify_out) > 6000 else verify_out
-            messages.append({"role": "assistant", "content": generated})
-            messages.append(
-                {
-                    "role": "user",
-                    "content": (
-                        f"Verification command `{verify_cmd}` failed with exit code {rc}.\n"
-                        f"Output:\n```\n{trimmed_err}\n```\n\n"
-                        "Fix the errors and return the complete corrected file contents."
-                    ),
-                }
+            result = chat_completion(
+                messages=messages,
+                host=active_host,
+                model=active_model,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                timeout_seconds=timeout_seconds,
             )
+            used_host = result["host"]
+            used_model = result["model"]
+            usage = result.get("usage") or {}
+            total_prompt_tokens += int(usage.get("prompt_tokens") or 0)
+            total_completion_tokens += int(usage.get("completion_tokens") or 0)
+
+            generated = (
+                extract_code_block(result["content"])
+                if extract_code
+                else (result["content"].rstrip() + "\n")
+            )
+
+            if not generated.strip():
+                last_verify_rc = -1
+                last_verify_output = "Model returned empty output."
+                if attempt < attempts_limit:
+                    messages.append({"role": "assistant", "content": result.get("raw_content", "")})
+                    messages.append(
+                        {
+                            "role": "user",
+                            "content": (
+                                "Your previous response contained no file output. "
+                                "Return the complete updated file contents."
+                            ),
+                        }
+                    )
+                continue
+
+            dst.write_text(generated, encoding="utf-8")
+
+            if not verify_cmd.strip():
+                return {
+                    "status": "ok",
+                    "host": used_host,
+                    "model": used_model,
+                    "input_path": str(src),
+                    "output_path": str(dst),
+                    "attempts": attempt,
+                    "verified": False,
+                    "output_lines": len(generated.splitlines()),
+                    "usage": {
+                        "prompt_tokens": total_prompt_tokens,
+                        "completion_tokens": total_completion_tokens,
+                    },
+                }
+
+            rc, verify_out = _run_verify(verify_cmd, cwd)
+            last_verify_rc = rc
+            last_verify_output = verify_out
+            if rc == 0:
+                return {
+                    "status": "ok",
+                    "host": used_host,
+                    "model": used_model,
+                    "input_path": str(src),
+                    "output_path": str(dst),
+                    "attempts": attempt,
+                    "verified": True,
+                    "output_lines": len(generated.splitlines()),
+                    "usage": {
+                        "prompt_tokens": total_prompt_tokens,
+                        "completion_tokens": total_completion_tokens,
+                    },
+                }
+
+            if attempt < attempts_limit:
+                trimmed_err = verify_out[-6000:] if len(verify_out) > 6000 else verify_out
+                messages.append({"role": "assistant", "content": generated})
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": (
+                            f"Verification command `{verify_cmd}` failed with exit code {rc}.\n"
+                            f"Output:\n```\n{trimmed_err}\n```\n\n"
+                            "Fix the errors and return the complete corrected file contents."
+                        ),
+                    }
+                )
+    except Exception:
+        if in_place and original_dst_bytes is not None:
+            dst.write_bytes(original_dst_bytes)
+        raise
+
+    if in_place and original_dst_bytes is not None:
+        dst.write_bytes(original_dst_bytes)
 
     return {
         "status": "failed",

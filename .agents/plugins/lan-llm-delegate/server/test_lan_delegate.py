@@ -33,10 +33,10 @@ class TestLmClient(unittest.TestCase):
         self.assertEqual(url, "http://ladice.robertimpey.com:1234/v1")
         self.assertEqual(model, "google/gemma-4-e4b")
 
-        label2, url2, model2 = lm_client.resolve_host("qalhata", "qwen4-35b-a3b")
+        label2, url2, model2 = lm_client.resolve_host("qalhata", "qwen/qwen3.5-9b")
         self.assertEqual(label2, "qalhata")
         self.assertEqual(url2, "http://qalhata.robertimpey.com:1234/v1")
-        self.assertEqual(model2, "qwen4-35b-a3b")
+        self.assertEqual(model2, "qwen/qwen3.5-9b")
 
         label_iset, url_iset, model_iset = lm_client.resolve_host("iset")
         self.assertEqual(label_iset, "iset")
@@ -95,6 +95,31 @@ class TestLmClient(unittest.TestCase):
             self.assertEqual(res["host"], "qalhata")
             self.assertEqual(dst.read_text(encoding="utf-8"), "GOOD_CODE\n")
             self.assertEqual(mocked.call_count, 2)
+
+    def test_in_place_transform_restores_original_on_empty_or_failure(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "same.txt"
+            target.write_text("ORIGINAL", encoding="utf-8")
+
+            empty_resp = {
+                "host": "iset",
+                "model": "m",
+                "content": "<think>only thinking</think>",
+                "raw_content": "<think>only thinking</think>",
+                "usage": {},
+                "finish_reason": "stop",
+            }
+            with mock.patch.object(lm_client, "chat_completion", return_value=empty_resp):
+                res = lm_client.transform_file(
+                    input_path=str(target),
+                    output_path=str(target),
+                    instruction="Update",
+                    host="iset",
+                    max_attempts=1,
+                )
+
+            self.assertEqual(res["status"], "failed")
+            self.assertEqual(target.read_text(encoding="utf-8"), "ORIGINAL")
 
     def test_batch_transform_round_robins_hosts(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

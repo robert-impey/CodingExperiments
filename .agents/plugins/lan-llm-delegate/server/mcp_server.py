@@ -52,7 +52,7 @@ TOOLS: list[dict[str, Any]] = [
                 },
                 "model": {
                     "type": "string",
-                    "description": "Optional model ID override (e.g., 'qwen4-35b-a3b' or 'bonsai-27b@q4_1').",
+                    "description": "Optional model ID override. Leave empty to use the host's preloaded model.",
                     "default": "",
                 },
                 "system": {"type": "string", "description": "Optional system prompt.", "default": ""},
@@ -104,7 +104,7 @@ TOOLS: list[dict[str, Any]] = [
                 },
                 "fallback_model": {
                     "type": "string",
-                    "description": "Optional larger model to escalate to on the final retry (e.g., 'qwen4-35b-a3b').",
+                    "description": "Optional model override for the fallback retry (prefer leaving empty to use fallback_host's preloaded model).",
                     "default": "",
                 },
                 "extract_code": {
