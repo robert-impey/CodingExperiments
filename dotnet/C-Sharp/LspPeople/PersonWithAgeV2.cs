@@ -5,10 +5,8 @@
  * will implement it differently in the subclasses.
  */
 
-namespace LspPeople
+namespace LspPeople;
+public abstract class PersonWithAgeV2 : Person
 {
-    public abstract class PersonWithAgeV2 : Person
-    {
-        public abstract int Age { get; }
-    }
+    public abstract int Age { get; }
 }

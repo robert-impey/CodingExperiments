@@ -21,6 +21,7 @@
     <Project Path="C-Sharp/IsPermutation/IsPermutation.csproj" />
     <Project Path="C-Sharp/IsUnique/IsUnique.csproj" />
     <Project Path="C-Sharp/Logarithms/Logarithms.csproj" />
+    <Project Path="C-Sharp/LspPeople/LspPeople.csproj" />
     <Project Path="C-Sharp/MinimizeQuadratic/MinimizeQuadratic.csproj" />
     <Project Path="C-Sharp/MultipleAsync/MultipleAsync.csproj" />
     <Project Path="C-Sharp/Permutations/Permutations.csproj" />
