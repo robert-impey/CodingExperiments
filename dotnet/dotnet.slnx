@@ -17,6 +17,7 @@
     <Project Path="C-Sharp/FizzBuzz/FizzBuzz.csproj" />
     <Project Path="C-Sharp/FullDeck/FullDeck.csproj" />
     <Project Path="C-Sharp/HelloAsync/HelloAsync.csproj" />
+    <Project Path="C-Sharp/ImperativeMapping/ImperativeMapping.csproj" />
     <Project Path="C-Sharp/IsPermutation/IsPermutation.csproj" />
     <Project Path="C-Sharp/IsUnique/IsUnique.csproj" />
     <Project Path="C-Sharp/Logarithms/Logarithms.csproj" />
