@@ -6,8 +6,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Properties\Resources.Designer.cs" />
-    <EmbeddedResource Remove="Properties\Resources.resx" />
     <None Update="Resources\tube.csv" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="..\NearestTube.Lib\NearestTube.Lib.csproj" />
   </ItemGroup>

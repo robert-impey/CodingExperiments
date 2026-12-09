@@ -9,7 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Properties\Settings.Designer.cs" />
     <ProjectReference Include="..\TextReversal\TextReversal.csproj" />
   </ItemGroup>
 </Project>

@@ -26,8 +26,4 @@
     <Import Include="System.Linq" />
     <Import Include="System.Xml.Linq" />
   </ItemGroup>
-
-  <ItemGroup>
-    <Compile Remove="My Project\Settings.Designer.vb" />
-  </ItemGroup>
 </Project>
