@@ -4,6 +4,7 @@
     <Platform Name="x86" />
   </Configurations>
   <Folder Name="/C-Sharp/">
+    <Project Path="C-Sharp/Power/Power.csproj" />
     <Project Path="C-Sharp/12DaysOfChristmas/12DaysOfChristmas.csproj" />
     <Project Path="C-Sharp/CoinFlipsAreRandom/CoinFlipsAreRandom.csproj" />
     <Project Path="C-Sharp/ArrayAndListAccess/ArrayAndListAccess.csproj" />

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Power</RootNamespace>
+    <AssemblyName>Power</AssemblyName>
+    <TargetFramework>net10.0</TargetFramework>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <FileAlignment>512</FileAlignment>
+    <ProjectGuid>{886C0376-D0BE-4527-816D-5AAAEA8A6D8D}</ProjectGuid>
+    <AssemblyTitle>Power</AssemblyTitle>
+    <Product>Power</Product>
+    <Version>1.0.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Copyright>Copyright ©  2013</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.InteropServices.ComVisibleAttribute">
+      <_Parameter1>false</_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.InteropServices.GuidAttribute">
+      <_Parameter1>3666970d-e264-4dea-98cd-3e1885f3f236</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>
