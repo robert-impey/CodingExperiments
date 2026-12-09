@@ -1,39 +1,38 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using Xunit;
 using static TextReversal.Reverser;
 
 namespace TextReversalTests
 {
-    [TestClass]
     public class ReverserTests
     {
-        [TestMethod]
+        [Fact]
         public void TestZeroLengthString()
         {
             var input = string.Empty;
 
             var output = Reverse(input);
 
-            Assert.AreEqual(string.Empty, output);
+            Assert.Equal(string.Empty, output);
         }
 
-        [TestMethod]
+        [Fact]
         public void TestReversalIsReflexive()
         {
             var input = "apple";
 
             var output = Reverse(Reverse(input));
 
-            Assert.AreEqual(input, output);
+            Assert.Equal(input, output);
         }
 
-        [TestMethod]
+        [Fact]
         public void TestReverses()
         {
             var input = "apple";
 
             var output = Reverse(input);
 
-            Assert.AreEqual("elppa", output);
+            Assert.Equal("elppa", output);
         }
     }
 }
