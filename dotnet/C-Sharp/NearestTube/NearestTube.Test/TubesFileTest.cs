@@ -1,15 +1,14 @@
 ﻿using System.Collections.Generic;
-using System.Text;
-using NUnit.Framework;
 using System.IO;
+using System.Text;
 using NearestTube.Lib;
+using Xunit;
 
 namespace NearestTube.Test
 {
-    [TestFixture]
-    class TubesFileTest
+    public class TubesFileTest
     {
-        [Test]
+        [Fact]
         public void ReadTubesFile()
         {
             var expectedTubeStations = new LinkedList<TubeStation>();
@@ -37,10 +36,9 @@ namespace NearestTube.Test
 
             var tubeStationsFile = new TubeStationsFile(new StringReader(csv));
 
-            ICollection<TubeStation> actualTubeStations;
-            actualTubeStations = tubeStationsFile.TubeStations;
+            var actualTubeStations = tubeStationsFile.TubeStations;
 
-            Assert.That(expectedTubeStations, Is.EqualTo(actualTubeStations));
+            Assert.Equal(expectedTubeStations, actualTubeStations);
         }
     }
 }

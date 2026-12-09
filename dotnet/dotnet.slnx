@@ -84,6 +84,11 @@
     <Project Path="C-Sharp/Strings/Strings.Test/Strings.Test.csproj" />
     <Project Path="C-Sharp/Strings/Strings/Strings.csproj" />
   </Folder>
+  <Folder Name="/C-Sharp/NearestTube/">
+    <Project Path="C-Sharp/NearestTube/NearestTube.Test/NearestTube.Test.csproj" />
+    <Project Path="C-Sharp/NearestTube/NearestTube.Lib/NearestTube.Lib.csproj" />
+    <Project Path="C-Sharp/NearestTube/NearestTube/NearestTube.csproj" />
+  </Folder>
   <Folder Name="/F-Sharp/">
     <Project Path="F-Sharp/AttributeTargets/AttributeTargets.fsproj" />
     <Project Path="F-Sharp/FSharp.Data.Exp/FSharp.Data.Exp.fsproj" />

@@ -1,13 +1,12 @@
 ﻿using System.Collections.Generic;
-using NUnit.Framework;
 using NearestTube.Lib;
+using Xunit;
 
 namespace NearestTube.Test
 {
-    [TestFixture]
-    class SequentialTubeStationFinderTest
+    public class SequentialTubeStationFinderTest
     {
-        [Test]
+        [Fact]
         public void FindNearestStation()
         {
             var point = new Point(51.499, -0.275);
@@ -23,7 +22,7 @@ namespace NearestTube.Test
             var expectedNearestTubeStationName = "Acton Town";
             var foundNearestTubeStation = finder.FindNearestTubeStation(tubeStations, point);
 
-            Assert.AreEqual(expectedNearestTubeStationName, foundNearestTubeStation.Name);
+            Assert.Equal(expectedNearestTubeStationName, foundNearestTubeStation.Name);
         }
     }
 }
