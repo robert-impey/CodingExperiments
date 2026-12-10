@@ -122,5 +122,6 @@
     <Project Path="VB/GenericsInLists/GenericsInLists.vbproj" />
     <Project Path="VB/IntSet/IntSet.vbproj" />
     <Project Path="VB/DirectorySearching/DirectorySearching.vbproj" />
+    <Project Path="VB/SaFExercises/SaFExercises.vbproj" />
   </Folder>
 </Solution>

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>SaFExercises</RootNamespace>
+    <StartupObject>SaFExercises.Module1</StartupObject>
+    <AssemblyName>SaFExercises</AssemblyName>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionStrict>On</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <PlatformTarget>x86</PlatformTarget>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyTitle>SaFExercises</AssemblyTitle>
+    <Product>SaFExercises</Product>
+    <Copyright>Copyright ©  2012</Copyright>
+    <Version>1.0.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.InteropServices.ComVisibleAttribute">
+      <_Parameter1>False</_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.InteropServices.GuidAttribute">
+      <_Parameter1>10b242ab-0fc5-4a03-8e5f-e44825baf567</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>
