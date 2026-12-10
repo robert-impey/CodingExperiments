@@ -127,4 +127,8 @@
     <Project Path="VB/SaFExercises/SaFExercises.vbproj" />
     <Project Path="VB/XmlLiterals/XmlLiterals.vbproj" />
   </Folder>
+  <Folder Name="/VB/MyGrep/">
+    <Project Path="VB/MyGrep/MyGrep/MyGrep.vbproj" />
+    <Project Path="VB/MyGrep/MyGrepLib/MyGrepLib.vbproj" />
+  </Folder>
 </Solution>

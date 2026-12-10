@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "MyGrep": {
+      "commandName": "Project",
+      "commandLineArgs": "Users C:\\Users\\rober\\autogen\\managed-folders.txt"
+    }
+  }
+}

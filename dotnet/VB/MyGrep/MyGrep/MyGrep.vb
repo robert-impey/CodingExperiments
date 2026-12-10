@@ -5,16 +5,16 @@ Imports System.Collections.Specialized
 
 Module MyGrep
 
-    Sub Main()
+    Sub Main(ByVal args As String())
         Try
             Dim RegEx As String
             Dim FileName As String
 
-            If 0 = My.Application.CommandLineArgs.Count Then
+            If 0 = args.Length Then
                 Usage()
-            ElseIf 2 = My.Application.CommandLineArgs.Count Then
-                RegEx = My.Application.CommandLineArgs.Item(0)
-                FileName = My.Application.CommandLineArgs.Item(1)
+            ElseIf 2 = args.Length Then
+                RegEx = args(0)
+                FileName = args(1)
 
                 Dim MyLineFinder As LineFinder = New LineFinder(RegEx, FileName)
                 Dim MatchingLines As StringCollection = MyLineFinder.GetMatchingLines
