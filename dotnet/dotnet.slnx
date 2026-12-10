@@ -30,6 +30,7 @@
     <Project Path="C-Sharp/PrintBinary/PrintBinary.csproj" />
     <Project Path="C-Sharp/ReverseString/ReverseString.csproj" />
     <Project Path="C-Sharp/Vectors/Vectors.csproj" />
+    <Project Path="C-Sharp/GenerateRandomIntsFile/GenerateRandomIntsFile.csproj" />
   </Folder>
   <Folder Name="/C-Sharp/BalanceParentheses/">
     <Project Path="C-Sharp/BalanceParentheses/BalanceParentheses.Lib/BalanceParentheses.Lib.csproj" />
