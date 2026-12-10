@@ -131,4 +131,10 @@
     <Project Path="VB/MyGrep/MyGrep/MyGrep.vbproj" />
     <Project Path="VB/MyGrep/MyGrepLib/MyGrepLib.vbproj" />
   </Folder>
+  <Folder Name="/C-Sharp/CSharpFeatures/">
+    <Project Path="C-Sharp/CSharpFeatures/CommandLineArgs/CommandLineArgs.csproj" />
+    <Project Path="C-Sharp/CSharpFeatures/CSharpFeatures/CSharpFeatures.csproj" />
+    <Project Path="C-Sharp/CSharpFeatures/Loops/Loops.csproj" />
+    <Project Path="C-Sharp/CSharpFeatures/ObjectsOrientation/ObjectsOrientation.csproj" />
+  </Folder>
 </Solution>

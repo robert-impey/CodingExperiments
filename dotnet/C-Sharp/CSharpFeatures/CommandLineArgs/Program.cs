@@ -18,7 +18,7 @@ namespace CommandLineArgs
                     Console.WriteLine("No args!");
                     break;
                 case 1:
-                    Console.WriteLine("Your single arg: " + args[0]);
+                    Console.WriteLine($"Your single arg: {args[0]}");
 
                     if (args[0].Equals("-h") || "--help".Equals(args[0]))
                     {
@@ -26,7 +26,7 @@ namespace CommandLineArgs
                     }
                     break;
                 default:
-                    Console.WriteLine(args.Length + " args");
+                    Console.WriteLine($"{args.Length} args");
                     break;
             }
         }

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>ObjectsOrientation</RootNamespace>
+    <AssemblyName>ObjectsOrientation</AssemblyName>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.0.0.0</Version>
+    <Title>ObjectsOrientation</Title>
+    <Product>ObjectsOrientation</Product>
+    <Copyright>Copyright © Microsoft 2011</Copyright>
+  </PropertyGroup>
+
+</Project>
