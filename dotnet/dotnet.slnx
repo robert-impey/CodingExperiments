@@ -126,6 +126,7 @@
     <Project Path="VB/DirectorySearching/DirectorySearching.vbproj" />
     <Project Path="VB/SaFExercises/SaFExercises.vbproj" />
     <Project Path="VB/XmlLiterals/XmlLiterals.vbproj" />
+    <Project Path="VB/SubroutinesAndFunctions/SubroutinesAndFunctions.vbproj" />
   </Folder>
   <Folder Name="/VB/MyGrep/">
     <Project Path="VB/MyGrep/MyGrep/MyGrep.vbproj" />
