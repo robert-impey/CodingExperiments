@@ -1,4 +1,4 @@
-﻿namespace BaltimoreRestaurants
+namespace BaltimoreRestaurants
 {
     public class Restaurant
     {

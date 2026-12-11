@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "BaltimoreRestaurants": {
+      "commandName": "Project",
+      "commandLineArgs": "C:\\Users\\rober\\OneDrive\\data\\BaltimoreRestaurants.xml"
+    }
+  }
+}

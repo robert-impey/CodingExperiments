@@ -1,13 +1,12 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Xml.Linq;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Xunit;
 
 namespace BaltimoreRestaurants.Tests
 {
-    [TestClass]
     public class ReadRestaurants
     {
-        [TestMethod]
+        [Fact]
         public void ReadXml()
         {
             // Arrange
@@ -24,8 +23,8 @@ namespace BaltimoreRestaurants.Tests
             var firstRestaurant = restaurants.FirstOrDefault();
 
             // Assert
-            Assert.IsNotNull(firstRestaurant);
-            Assert.AreEqual("Chez Robert", firstRestaurant.Name);
+            Assert.NotNull(firstRestaurant);
+            Assert.Equal("Chez Robert", firstRestaurant.Name);
         }
     }
 }

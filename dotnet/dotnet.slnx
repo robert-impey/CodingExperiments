@@ -145,4 +145,8 @@
     <Project Path="VB/TextFileInfo/MyCat/MyCat.vbproj" />
     <Project Path="VB/TextFileInfo/TextFileInfo/TextFileInfo.vbproj" />
   </Folder>
+  <Folder Name="/C-Sharp/BaltimoreRestaurants/">
+    <Project Path="C-Sharp/BaltimoreRestaurants/App/BaltimoreRestaurants.csproj" />
+    <Project Path="C-Sharp/BaltimoreRestaurants/Tests/BaltimoreRestaurants.Tests.csproj" />
+  </Folder>
 </Solution>
