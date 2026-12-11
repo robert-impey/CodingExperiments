@@ -150,4 +150,9 @@
     <Project Path="C-Sharp/BaltimoreRestaurants/App/BaltimoreRestaurants.csproj" />
     <Project Path="C-Sharp/BaltimoreRestaurants/Tests/BaltimoreRestaurants.Tests.csproj" />
   </Folder>
+  <Folder Name="/C-Sharp/PairCount/">
+    <Project Path="C-Sharp/PairCount/PairCount/PairCount.csproj" />
+    <Project Path="C-Sharp/PairCount/PairCount.Lib/PairCount.Lib.csproj" />
+    <Project Path="C-Sharp/PairCount/PairCount.Test/PairCount.Test.csproj" />
+  </Folder>
 </Solution>

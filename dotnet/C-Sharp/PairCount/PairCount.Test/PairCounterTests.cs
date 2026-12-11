@@ -1,79 +1,78 @@
-﻿using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System;
+using Xunit;
 using PairCount.Lib;
 
 namespace PairCount.Test
 {
-    [TestClass]
     public class PairCounterTests
     {
-        [TestMethod]
+        [Fact]
         public void EmptyArray()
         {
-            Assert.AreEqual(0, PairCounter.Count(0, new int[0]));
+            Assert.Equal(0, PairCounter.Count(0, new int[0]));
         }
 
-        [TestMethod]
+        [Fact]
         public void SingleElementArray()
         {
             int[] a = { 1 };
-            Assert.AreEqual(1, PairCounter.Count(2, a));
+            Assert.Equal(1, PairCounter.Count(2, a));
         }
 
-        [TestMethod]
+        [Fact]
         public void SingleElementArrayNoPairs()
         {
             int[] a = { 1 };
-            Assert.AreEqual(0, PairCounter.Count(1, a));
+            Assert.Equal(0, PairCounter.Count(1, a));
         }
 
-        [TestMethod]
+        [Fact]
         public void TwoDifferentElements()
         {
             int[] a = { 1, 2 };
-            Assert.AreEqual(2, PairCounter.Count(3, a));
+            Assert.Equal(2, PairCounter.Count(3, a));
         }
 
-        [TestMethod]
+        [Fact]
         public void TwoDifferentElementsNoPairs()
         {
             int[] a = { 1, 2 };
-            Assert.AreEqual(0, PairCounter.Count(0, a));
+            Assert.Equal(0, PairCounter.Count(0, a));
         }
 
-        [TestMethod]
+        [Fact]
         public void TwoSameNumber()
         {
             int[] a = { 1, 1 };
-            Assert.AreEqual(4, PairCounter.Count(2, a));
+            Assert.Equal(4, PairCounter.Count(2, a));
         }
 
-        [TestMethod]
+        [Fact]
         public void TwoSameNumberNoPairs()
         {
             int[] a = { 1, 1 };
-            Assert.AreEqual(0, PairCounter.Count(1, a));
+            Assert.Equal(0, PairCounter.Count(1, a));
         }
 
-        [TestMethod]
+        [Fact]
         public void MixedPairs()
         {
             int[] a = { 1, 2, 3 };
-            Assert.AreEqual(3, PairCounter.Count(4, a));
+            Assert.Equal(3, PairCounter.Count(4, a));
         }
 
-        [TestMethod]
+        [Fact]
         public void MixedPairsWithRepeats()
         {
             int[] a = { 1, 2, 2, 3 };
-            Assert.AreEqual(6, PairCounter.Count(4, a));
+            Assert.Equal(6, PairCounter.Count(4, a));
         }
 
-        [TestMethod]
+        [Fact]
         public void Negatives()
         {
             int[] a = { -1 };
-            Assert.AreEqual(1, PairCounter.Count(-2, a));
+            Assert.Equal(1, PairCounter.Count(-2, a));
         }
     }
 }

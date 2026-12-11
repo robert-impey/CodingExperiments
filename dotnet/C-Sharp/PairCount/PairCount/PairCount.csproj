@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>PairCount</RootNamespace>
+    <AssemblyName>PairCount</AssemblyName>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyTitle>PairCount</AssemblyTitle>
+    <Product>PairCount</Product>
+    <Copyright>Copyright ©  2013</Copyright>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../PairCount.Lib/PairCount.Lib.csproj" />
+    <AssemblyAttribute Include="System.Runtime.InteropServices.ComVisibleAttribute">
+      <_Parameter1>false</_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.InteropServices.GuidAttribute">
+      <_Parameter1>c8bc2035-4ee2-464f-9bed-978c59c4a544</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>
