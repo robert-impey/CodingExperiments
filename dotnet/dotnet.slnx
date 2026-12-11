@@ -35,6 +35,7 @@
     <Project Path="C-Sharp/RunTimeTypeChecking/RunTimeTypeChecking.csproj" />
     <Project Path="C-Sharp/JumpingLoops/JumpingLoops.csproj" />
     <Project Path="C-Sharp/AsyncLocalFetching/AsyncLocalFetching.csproj" />
+    <Project Path="C-Sharp/CallerInfo/CallerInfo.csproj" />
   </Folder>
   <Folder Name="/C-Sharp/BalanceParentheses/">
     <Project Path="C-Sharp/BalanceParentheses/BalanceParentheses.Lib/BalanceParentheses.Lib.csproj" />
