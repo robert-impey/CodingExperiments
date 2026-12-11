@@ -139,4 +139,8 @@
     <Project Path="C-Sharp/CSharpFeatures/Loops/Loops.csproj" />
     <Project Path="C-Sharp/CSharpFeatures/ObjectsOrientation/ObjectsOrientation.csproj" />
   </Folder>
+  <Folder Name="/VB/TextFileInfo/">
+    <Project Path="VB/TextFileInfo/MyCat/MyCat.vbproj" />
+    <Project Path="VB/TextFileInfo/TextFileInfo/TextFileInfo.vbproj" />
+  </Folder>
 </Solution>

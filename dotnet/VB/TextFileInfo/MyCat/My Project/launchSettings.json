@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "MyCat": {
+      "commandName": "Project",
+      "commandLineArgs": "C:\\Users\\rober\\autogen\\managed-folders.txt"
+    }
+  }
+}
