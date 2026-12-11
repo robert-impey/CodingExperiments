@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "JumpingLoops": {
+      "commandName": "Project",
+      "commandLineArgs": "apples apples apples bananas"
+    }
+  }
+}

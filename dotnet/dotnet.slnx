@@ -33,6 +33,7 @@
     <Project Path="C-Sharp/GenerateRandomIntsFile/GenerateRandomIntsFile.csproj" />
     <Project Path="C-Sharp/LinqToObjects/LinqToObjects.csproj" />
     <Project Path="C-Sharp/RunTimeTypeChecking/RunTimeTypeChecking.csproj" />
+    <Project Path="C-Sharp/JumpingLoops/JumpingLoops.csproj" />
   </Folder>
   <Folder Name="/C-Sharp/BalanceParentheses/">
     <Project Path="C-Sharp/BalanceParentheses/BalanceParentheses.Lib/BalanceParentheses.Lib.csproj" />
