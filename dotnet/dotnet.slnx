@@ -38,6 +38,7 @@
     <Project Path="C-Sharp/CallerInfo/CallerInfo.csproj" />
     <Project Path="C-Sharp/ParamObjectPerf/ParamObjectPerf.csproj" />
     <Project Path="C-Sharp/SharedMutableData/SharedMutableData.csproj" />
+    <Project Path="C-Sharp/NSubstituteDoWhen/NSubstituteDoWhen.csproj" />
   </Folder>
   <Folder Name="/C-Sharp/BalanceParentheses/">
     <Project Path="C-Sharp/BalanceParentheses/BalanceParentheses.Lib/BalanceParentheses.Lib.csproj" />
