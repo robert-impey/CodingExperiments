@@ -165,4 +165,9 @@
     <Project Path="C-Sharp/TextFileInfo/PrintMetaData/PrintMetaData.csproj" />
     <Project Path="C-Sharp/TextFileInfo/TextFileInfo/TextFileInfo.csproj" />
   </Folder>
+  <Folder Name="/C-Sharp/SumOfProperDivisors/">
+    <Project Path="C-Sharp/SumOfProperDivisors/SumOfProperDivisors/SumOfProperDivisors.csproj" />
+    <Project Path="C-Sharp/SumOfProperDivisors/SumOfProperDivisors.Lib/SumOfProperDivisors.Lib.csproj" />
+    <Project Path="C-Sharp/SumOfProperDivisors/SumOfProperDivisors.Tests/SumOfProperDivisors.Tests.csproj" />
+  </Folder>
 </Solution>

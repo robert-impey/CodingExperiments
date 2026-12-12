@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>SumOfProperDivisors</RootNamespace>
+    <AssemblyName>SumOfProperDivisors</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SumOfProperDivisors.Lib\SumOfProperDivisors.Lib.csproj">
+      <Project>{6c52f16c-a8a4-4555-b8e1-d764bd315a33}</Project>
+      <Name>SumOfProperDivisors.Lib</Name>
+    </ProjectReference>
+  </ItemGroup>
+</Project>
