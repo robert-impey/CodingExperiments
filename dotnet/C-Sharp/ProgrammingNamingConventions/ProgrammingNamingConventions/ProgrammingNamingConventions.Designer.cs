@@ -1,4 +1,4 @@
-﻿namespace ProgrammingNamingConventions
+namespace ProgrammingNamingConventions
 {
     partial class ProgrammingNamingConventions
     {
@@ -80,4 +80,3 @@
         private System.Windows.Forms.Label camelCaseLabel;
     }
 }
-

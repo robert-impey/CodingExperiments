@@ -156,4 +156,8 @@
     <Project Path="C-Sharp/PairCount/PairCount.Lib/PairCount.Lib.csproj" />
     <Project Path="C-Sharp/PairCount/PairCount.Test/PairCount.Test.csproj" />
   </Folder>
+  <Folder Name="/C-Sharp/ProgrammingNamingConventions/">
+    <Project Path="C-Sharp/ProgrammingNamingConventions/ProgrammingNamingConventions/ProgrammingNamingConventions.csproj" />
+    <Project Path="C-Sharp/ProgrammingNamingConventions/ProgrammingNamingConventionsLib/ProgrammingNamingConventionsLib.csproj" />
+  </Folder>
 </Solution>

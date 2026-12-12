@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x86</PlatformTarget>
+    <RootNamespace>ProgrammingNamingConventions</RootNamespace>
+    <AssemblyName>ProgrammingNamingConventions</AssemblyName>
+    <AssemblyTitle>ProgrammingNamingConventions</AssemblyTitle>
+    <Company>Microsoft</Company>
+    <Product>ProgrammingNamingConventions</Product>
+    <Copyright>Copyright © Microsoft 2010</Copyright>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <GenerateAssemblyConfigurationAttribute>false</GenerateAssemblyConfigurationAttribute>
+    <GenerateAssemblyDescriptionAttribute>false</GenerateAssemblyDescriptionAttribute>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ProgrammingNamingConventionsLib\ProgrammingNamingConventionsLib.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="ProgrammingNamingConventions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ProgrammingNamingConventions.Designer.cs">
+      <DependentUpon>ProgrammingNamingConventions.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="ProgrammingNamingConventions.resx">
+      <DependentUpon>ProgrammingNamingConventions.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyDescriptionAttribute">
+      <_Parameter1></_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyConfigurationAttribute">
+      <_Parameter1></_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyTrademarkAttribute">
+      <_Parameter1></_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyCultureAttribute">
+      <_Parameter1></_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.InteropServices.ComVisibleAttribute">
+      <_Parameter1>false</_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.InteropServices.GuidAttribute">
+      <_Parameter1>bfe2bda4-d7d6-4afb-bddf-cd7260c509d0</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>
