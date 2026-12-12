@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "ParamObjectPerf": {
+      "commandName": "Project",
+      "commandLineArgs": "10000000"
+    }
+  }
+}
