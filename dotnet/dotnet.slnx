@@ -160,4 +160,8 @@
     <Project Path="C-Sharp/ProgrammingNamingConventions/ProgrammingNamingConventions/ProgrammingNamingConventions.csproj" />
     <Project Path="C-Sharp/ProgrammingNamingConventions/ProgrammingNamingConventionsLib/ProgrammingNamingConventionsLib.csproj" />
   </Folder>
+  <Folder Name="/C-Sharp/TextFileInfo/">
+    <Project Path="C-Sharp/TextFileInfo/PrintMetaData/PrintMetaData.csproj" />
+    <Project Path="C-Sharp/TextFileInfo/TextFileInfo/TextFileInfo.csproj" />
+  </Folder>
 </Solution>

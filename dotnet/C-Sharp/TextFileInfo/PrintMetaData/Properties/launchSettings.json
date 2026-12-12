@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "PrintMetaData": {
+      "commandName": "Project",
+      "commandLineArgs": "-h"
+    }
+  }
+}
