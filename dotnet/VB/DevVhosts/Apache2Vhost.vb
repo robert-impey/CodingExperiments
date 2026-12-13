@@ -1,4 +1,4 @@
-﻿Imports System.IO
+Imports System.IO
 
 Public Class Apache2Vhost
     Private _fileName As String
@@ -15,7 +15,7 @@ Public Class Apache2Vhost
         End Get
     End Property
 
-    Public Sub New(ByRef fileName As String)
+    Public Sub New(ByVal fileName As String)
         _fileName = fileName
     End Sub
 End Class
