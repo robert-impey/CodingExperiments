@@ -1,4 +1,4 @@
-﻿namespace HttpRequests
+namespace HttpRequests
 {
     partial class HttpRequestsForm
     {
@@ -137,4 +137,3 @@
         private System.Windows.Forms.TableLayoutPanel mainTableLayoutPanel;
     }
 }
-
