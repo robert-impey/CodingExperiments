@@ -42,6 +42,7 @@
     <Project Path="C-Sharp/SocketEvents/SocketEvents.csproj" />
     <Project Path="C-Sharp/HttpRequests/HttpRequests.csproj" />
     <Project Path="C-Sharp/AsyncForms/AsyncForms.csproj" />
+    <Project Path="C-Sharp/FormatJson/FormatJson.csproj" />
   </Folder>
   <Folder Name="/C-Sharp/BalanceParentheses/">
     <Project Path="C-Sharp/BalanceParentheses/BalanceParentheses.Lib/BalanceParentheses.Lib.csproj" />

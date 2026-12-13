@@ -4,6 +4,7 @@ using Spectre.Console;
 using Spectre.Console.Cli;
 using System;
 using System.ComponentModel;
+using System.Threading;
 
 namespace Sorting;
 
@@ -37,7 +38,7 @@ internal class Program
 
     public sealed class SortCommand : Command<Options>
     {
-        public override int Execute(CommandContext context, Options settings)
+        public override int Execute(CommandContext context, Options settings, CancellationToken cancellationToken)
         {
             IIntSorter sorter;
             switch (settings.Algorithm)
@@ -74,6 +75,8 @@ internal class Program
             StressTest(sorter, settings.Size, settings.Range, settings.Runs);
             return 0;
         }
+
+
     }
 
     private static int Main(string[] args)
