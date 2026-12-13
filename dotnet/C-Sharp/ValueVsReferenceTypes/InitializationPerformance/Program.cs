@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using ValueVsReferenceTypes;
-using static System.Console;
 
 namespace InitializationPerformance
 {
@@ -21,23 +20,24 @@ namespace InitializationPerformance
                     throw new ArgumentException(nameof(args));
                 }
             }
+
             TimeInitializations(iterations);
         }
 
         private static void TimeInitializations(int iterations)
         {
-            WriteLine($"Iterations: {iterations}");
+            Console.WriteLine($"Iterations: {iterations}");
 
             TimeInts(iterations);
             TimeClasses(iterations);
             TimeStructs(iterations);
 
-            WriteLine("----------");
+            Console.WriteLine("----------");
         }
 
         private static void TimeInts(int iterations)
         {
-            WriteLine("Using ints ...");
+            Console.WriteLine("Using ints ...");
 
             var stopWatch = new Stopwatch();
 
@@ -50,12 +50,12 @@ namespace InitializationPerformance
 
             stopWatch.Stop();
 
-            WriteLine($"Time: {stopWatch.ElapsedMilliseconds} ms"); ;
+            Console.WriteLine($"Time: {stopWatch.ElapsedMilliseconds} ms");
         }
 
         private static void TimeClasses(int iterations)
         {
-            WriteLine("Using classes ...");
+            Console.WriteLine("Using classes ...");
 
             var stopWatch = new Stopwatch();
 
@@ -68,12 +68,12 @@ namespace InitializationPerformance
 
             stopWatch.Stop();
 
-            WriteLine($"Time: {stopWatch.ElapsedMilliseconds} ms"); ;
+            Console.WriteLine($"Time: {stopWatch.ElapsedMilliseconds} ms");
         }
 
         private static void TimeStructs(int iterations)
         {
-            WriteLine("Using structs ...");
+            Console.WriteLine("Using structs ...");
 
             var stopWatch = new Stopwatch();
 
@@ -86,7 +86,7 @@ namespace InitializationPerformance
 
             stopWatch.Stop();
 
-            WriteLine($"Time: {stopWatch.ElapsedMilliseconds} ms"); ;
+            Console.WriteLine($"Time: {stopWatch.ElapsedMilliseconds} ms");
         }
     }
 }

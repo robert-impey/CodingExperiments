@@ -172,4 +172,9 @@
     <Project Path="C-Sharp/SumOfProperDivisors/SumOfProperDivisors.Lib/SumOfProperDivisors.Lib.csproj" />
     <Project Path="C-Sharp/SumOfProperDivisors/SumOfProperDivisors.Tests/SumOfProperDivisors.Tests.csproj" />
   </Folder>
+  <Folder Name="/C-Sharp/ValueVsReferenceTypes/">
+    <Project Path="C-Sharp/ValueVsReferenceTypes/InitializationPerformance/InitializationPerformance.csproj" />
+    <Project Path="C-Sharp/ValueVsReferenceTypes/Mutation/Mutation.csproj" />
+    <Project Path="C-Sharp/ValueVsReferenceTypes/ValueVsReferenceTypes/ValueVsReferenceTypes.csproj" />
+  </Folder>
 </Solution>

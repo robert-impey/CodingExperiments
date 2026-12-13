@@ -1,4 +1,4 @@
-﻿namespace ValueVsReferenceTypes
+namespace ValueVsReferenceTypes
 {
     public struct MyStruct
     {

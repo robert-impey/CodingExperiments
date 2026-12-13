@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{3B48B499-5DA3-4A43-A23A-FE370351EACF}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>InitializationPerformance</RootNamespace>
+    <AssemblyName>InitializationPerformance</AssemblyName>
+    <TargetFramework>net10.0</TargetFramework>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ValueVsReferenceTypes\ValueVsReferenceTypes.csproj">
+      <Project>{7b1179dc-a49c-4c59-8771-f2e4031128a3}</Project>
+      <Name>ValueVsReferenceTypes</Name>
+    </ProjectReference>
+  </ItemGroup>
+
+</Project>
