@@ -146,6 +146,7 @@
     <Project Path="VB/FontPreview/FontPreview.vbproj" />
     <Project Path="VB/LINQFilesLister/LINQFilesLister.vbproj" />
     <Project Path="VB/LogParser/LogParser.vbproj" />
+    <Project Path="VB/WhichForm/WhichForm.vbproj" />
   </Folder>
   <Folder Name="/VB/MyGrep/">
     <Project Path="VB/MyGrep/MyGrep/MyGrep.vbproj" />
