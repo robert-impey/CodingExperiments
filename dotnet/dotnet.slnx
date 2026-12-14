@@ -142,6 +142,7 @@
     <Project Path="VB/DevVhosts/DevVhosts.vbproj" />
     <Project Path="VB/EncryptionGUI/EncryptionGUI.vbproj" />
     <Project Path="VB/FontPreview/FontPreview.vbproj" />
+    <Project Path="VB/LINQFilesLister/LINQFilesLister.vbproj" />
   </Folder>
   <Folder Name="/VB/MyGrep/">
     <Project Path="VB/MyGrep/MyGrep/MyGrep.vbproj" />

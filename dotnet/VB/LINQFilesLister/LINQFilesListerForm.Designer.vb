@@ -1,4 +1,4 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
 Partial Class LINQFilesListerForm
     Inherits System.Windows.Forms.Form
 
@@ -18,7 +18,7 @@ Partial Class LINQFilesListerForm
     Private components As System.ComponentModel.IContainer
 
     'NOTE: The following procedure is required by the Windows Form Designer
-    'It can be modified using the Windows Form Designer.  
+    'It can be modified using the Windows Form Designer.
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
@@ -29,7 +29,7 @@ Partial Class LINQFilesListerForm
         CType(Me.filesDataGridView, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.mainFormMenuStrip.SuspendLayout()
         Me.SuspendLayout()
-        '
+
         'filesDataGridView
         '
         Me.filesDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
@@ -39,7 +39,7 @@ Partial Class LINQFilesListerForm
         Me.filesDataGridView.RowTemplate.Height = 33
         Me.filesDataGridView.Size = New System.Drawing.Size(284, 238)
         Me.filesDataGridView.TabIndex = 0
-        '
+
         'mainFormMenuStrip
         '
         Me.mainFormMenuStrip.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.FileToolStripMenuItem})
@@ -47,21 +47,21 @@ Partial Class LINQFilesListerForm
         Me.mainFormMenuStrip.Name = "mainFormMenuStrip"
         Me.mainFormMenuStrip.Size = New System.Drawing.Size(284, 24)
         Me.mainFormMenuStrip.TabIndex = 1
-        Me.mainFormMenuStrip.Text = "MenuStrip1"
-        '
+        Me.mainFormMenuStrip.Text = "MenuStrip"
+
         'FileToolStripMenuItem
         '
         Me.FileToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.DirectoryToolStripMenuItem})
         Me.FileToolStripMenuItem.Name = "FileToolStripMenuItem"
         Me.FileToolStripMenuItem.Size = New System.Drawing.Size(37, 20)
         Me.FileToolStripMenuItem.Text = "File"
-        '
+
         'DirectoryToolStripMenuItem
         '
         Me.DirectoryToolStripMenuItem.Name = "DirectoryToolStripMenuItem"
         Me.DirectoryToolStripMenuItem.Size = New System.Drawing.Size(122, 22)
         Me.DirectoryToolStripMenuItem.Text = "Directory"
-        '
+
         'LINQFilesListerForm
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -71,6 +71,7 @@ Partial Class LINQFilesListerForm
         Me.Controls.Add(Me.mainFormMenuStrip)
         Me.Name = "LINQFilesListerForm"
         Me.Text = "LINQ Files Lister"
+
         CType(Me.filesDataGridView, System.ComponentModel.ISupportInitialize).EndInit()
         Me.mainFormMenuStrip.ResumeLayout(False)
         Me.mainFormMenuStrip.PerformLayout()
