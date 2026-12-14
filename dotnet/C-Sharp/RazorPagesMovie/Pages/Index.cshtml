@@ -1,0 +1,15 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<section class="hero">
+    <h1>RazorPagesMovie</h1>
+    <p>Browse the movie catalogue or manage uploaded schedules.</p>
+    <div class="hero-actions">
+        <a asp-page="/Movies/Index" class="btn btn-primary">Browse movies</a>
+        <a asp-page="/Schedules/Index" class="btn">View schedules</a>
+    </div>
+</section>
+

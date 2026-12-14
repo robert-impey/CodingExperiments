@@ -32,6 +32,7 @@
     <Project Path="C-Sharp/Vectors/Vectors.csproj" />
     <Project Path="C-Sharp/GenerateRandomIntsFile/GenerateRandomIntsFile.csproj" />
     <Project Path="C-Sharp/LinqToObjects/LinqToObjects.csproj" />
+    <Project Path="C-Sharp/RazorPagesMovie/RazorPagesMovie.csproj" />
     <Project Path="C-Sharp/RunTimeTypeChecking/RunTimeTypeChecking.csproj" />
     <Project Path="C-Sharp/JumpingLoops/JumpingLoops.csproj" />
     <Project Path="C-Sharp/AsyncLocalFetching/AsyncLocalFetching.csproj" />

@@ -1,0 +1,170 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #212529;
+    background: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    line-height: 1.5;
+}
+
+a {
+    color: #0d6efd;
+}
+
+.container {
+    width: min(100% - 2rem, 72rem);
+    margin-inline: auto;
+}
+
+.navbar {
+    background: #212529;
+    color: #fff;
+}
+
+.nav-content,
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.nav-content {
+    min-height: 3.5rem;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.navbar-brand,
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.navbar-brand {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.nav-links {
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+main {
+    min-height: 70vh;
+    padding-block: 2rem;
+}
+
+.hero {
+    padding: 2rem;
+    border-radius: .5rem;
+    background: linear-gradient(120deg, #e7f1ff, #f8f9fa);
+}
+
+.hero p {
+    max-width: 48rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+footer {
+    border-top: 1px solid #dee2e6;
+    padding-block: 1rem;
+    color: #6c757d;
+}
+
+h1,
+h2,
+h3 {
+    margin-top: 0;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.col-md-4 {
+    flex: 1 1 16rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.control-label,
+label {
+    display: block;
+    margin-bottom: .35rem;
+    font-weight: 600;
+}
+
+.form-control {
+    display: block;
+    width: 100%;
+    max-width: 42rem;
+    padding: .45rem .65rem;
+    border: 1px solid #adb5bd;
+    border-radius: .25rem;
+    font: inherit;
+}
+
+.btn {
+    display: inline-block;
+    padding: .45rem .8rem;
+    border: 1px solid transparent;
+    border-radius: .25rem;
+    background: #e9ecef;
+    color: #212529;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.table {
+    width: 100%;
+    margin-block: 1rem;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    padding: .55rem;
+    border-bottom: 1px solid #dee2e6;
+    text-align: left;
+}
+
+.text-danger,
+.field-validation-error {
+    color: #b02a37;
+}
+
+.validation-summary-errors {
+    margin-block: 1rem;
+    color: #b02a37;
+}
+
+.carousel img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
