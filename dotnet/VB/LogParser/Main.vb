@@ -1,15 +1,14 @@
-﻿Imports System.IO
+Imports System.IO
 Imports System.Text.RegularExpressions
 Imports System.Text
 
 Public Class Main
 
     Private Sub OpenToolStripMenuItem_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OpenToolStripMenuItem.Click
-        Dim OpenFileDialog = New System.Windows.Forms.OpenFileDialog
+        Dim OpenFileDialog = New System.Windows.Forms.OpenFileDialog()
 
-        If (OpenFileDialog.ShowDialog() = Windows.Forms.DialogResult.OK) Then
+        If OpenFileDialog.ShowDialog() = System.Windows.Forms.DialogResult.OK Then
             FileNameLabel.Text = OpenFileDialog.FileName()
-
             DisplayAll()
         End If
     End Sub
@@ -32,33 +31,29 @@ Public Class Main
     End Function
 
     Private Sub DisplayAll()
-        Dim FileStreamReader As StreamReader = GetFileStreamReader()
-        OutputTextBox.Text = FileStreamReader.ReadToEnd
+        Using FileStreamReader As StreamReader = GetFileStreamReader()
+            OutputTextBox.Text = FileStreamReader.ReadToEnd()
+        End Using
     End Sub
 
     Private Sub DisplayUniqueIPs()
         Dim FileStreamReader As StreamReader = GetFileStreamReader()
 
-        Dim Ips As SortedSet(Of String) = New SortedSet(Of String)()
+        Dim Ips As New SortedSet(Of String)()
 
-        Dim RegExp = New Regex("^((?:\d+)(?:\.\d+){3}) ")
-        Do While FileStreamReader.Peek() <> -1
-            Dim TextLine As String = FileStreamReader.ReadLine()
+        Dim RegExp = New Regex("^((?:\d+)(?:\.\d+){3}) ", System.Text.RegularExpressions.RegexOptions.IgnoreCase)
 
-            If RegExp.IsMatch(TextLine) Then
-                Dim IpMatch As Match = RegExp.Match(TextLine)
-                Dim Ip As String = IpMatch.Value
+        Using FileStreamReader
+            Do While FileStreamReader.Peek() <> -1
+                Dim TextLine As String = FileStreamReader.ReadLine()
 
-                Ips.Add(Ip)
-            End If
-        Loop
+                If RegExp.IsMatch(TextLine) Then
+                    Dim IpMatch As Match = RegExp.Match(TextLine)
+                    Ips.Add(IpMatch.Value.Trim())
+                End If
+            Loop
+        End Using
 
-        Dim IpsStringBuilder As StringBuilder = New StringBuilder
-
-        For Each Ip As String In Ips
-            IpsStringBuilder.AppendLine(Ip)
-        Next
-
-        OutputTextBox.Text = IpsStringBuilder.ToString
+        OutputTextBox.Text = String.Join(Environment.NewLine, Ips)
     End Sub
 End Class

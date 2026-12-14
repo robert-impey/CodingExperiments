@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ProjectGuid>{86F342BE-DA25-4620-A3E4-E0FF1D9A3ABC}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>LogParser.Program</StartupObject>
+    <RootNamespace>LogParser</RootNamespace>
+    <AssemblyName>LogParser</AssemblyName>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <OptionStrict>On</OptionStrict>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionInfer>On</OptionInfer>
+    <AssemblyTitle>LogParser</AssemblyTitle>
+    <Company>Microsoft</Company>
+    <Product>LogParser</Product>
+    <Copyright>Copyright © Microsoft 2010</Copyright>
+    <ComVisible>false</ComVisible>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.InteropServices.GuidAttribute">
+      <_Parameter1>a6816e89-22cc-4952-8d7b-8613dafca19c</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>
