@@ -28,82 +28,82 @@ namespace AsyncForms
         /// </summary>
         private void InitializeComponent()
         {
-            this.fetchAsyncButton = new System.Windows.Forms.Button();
-            this.urlTextBox = new System.Windows.Forms.TextBox();
-            this.urlContentTextBox = new System.Windows.Forms.TextBox();
-            this.fetchButton = new System.Windows.Forms.Button();
-            this.statusTextBox = new System.Windows.Forms.TextBox();
-
+            fetchAsyncButton = new System.Windows.Forms.Button();
+            urlTextBox = new System.Windows.Forms.TextBox();
+            urlContentTextBox = new System.Windows.Forms.TextBox();
+            fetchButton = new System.Windows.Forms.Button();
+            statusTextBox = new System.Windows.Forms.TextBox();
+            SuspendLayout();
             // 
             // fetchAsyncButton
-            //
-            this.fetchAsyncButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.fetchAsyncButton.Location = new System.Drawing.Point(197, 36);
-            this.fetchAsyncButton.Name = "fetchAsyncButton";
-            this.fetchAsyncButton.Size = new System.Drawing.Size(75, 23);
-            this.fetchAsyncButton.TabIndex = 2;
-            this.fetchAsyncButton.Text = "Fetch Async";
-            this.fetchAsyncButton.UseVisualStyleBackColor = true;
-            this.fetchAsyncButton.Click += new System.EventHandler(this.FetchAsyncButton_Click);
-
+            // 
+            fetchAsyncButton.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            fetchAsyncButton.Location = new System.Drawing.Point(254, 69);
+            fetchAsyncButton.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
+            fetchAsyncButton.Name = "fetchAsyncButton";
+            fetchAsyncButton.Size = new System.Drawing.Size(199, 44);
+            fetchAsyncButton.TabIndex = 2;
+            fetchAsyncButton.Text = "Fetch Async";
+            fetchAsyncButton.UseVisualStyleBackColor = true;
+            fetchAsyncButton.Click += FetchAsyncButton_Click;
             // 
             // urlTextBox
-            //
-            this.urlTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-                | System.Windows.Forms.AnchorStyles.Right)));
-            this.urlTextBox.Location = new System.Drawing.Point(12, 10);
-            this.urlTextBox.Name = "urlTextBox";
-            this.urlTextBox.Size = new System.Drawing.Size(260, 20);
-            this.urlTextBox.TabIndex = 0;
-            this.urlTextBox.Text = "http://www.gutenberg.org/ebooks/10.txt.utf-8";
-
+            // 
+            urlTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            urlTextBox.Location = new System.Drawing.Point(20, 19);
+            urlTextBox.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
+            urlTextBox.Name = "urlTextBox";
+            urlTextBox.Size = new System.Drawing.Size(431, 31);
+            urlTextBox.TabIndex = 0;
+            urlTextBox.Text = "http://www.gutenberg.org/ebooks/10.txt.utf-8";
             // 
             // urlContentTextBox
-            //
-            this.urlContentTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-                | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
-            this.urlContentTextBox.Location = new System.Drawing.Point(12, 66);
-            this.urlContentTextBox.Multiline = true;
-            this.urlContentTextBox.Name = "urlContentTextBox";
-            this.urlContentTextBox.ReadOnly = true;
-            this.urlContentTextBox.Size = new System.Drawing.Size(260, 158);
-            this.urlContentTextBox.TabIndex = 3;
-
+            // 
+            urlContentTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            urlContentTextBox.Location = new System.Drawing.Point(20, 127);
+            urlContentTextBox.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
+            urlContentTextBox.Multiline = true;
+            urlContentTextBox.Name = "urlContentTextBox";
+            urlContentTextBox.ReadOnly = true;
+            urlContentTextBox.Size = new System.Drawing.Size(431, 300);
+            urlContentTextBox.TabIndex = 3;
             // 
             // fetchButton
-            //
-            this.fetchButton.Location = new System.Drawing.Point(12, 37);
-            this.fetchButton.Name = "fetchButton";
-            this.fetchButton.Size = new System.Drawing.Size(75, 23);
-            this.fetchButton.TabIndex = 1;
-            this.fetchButton.Text = "Fetch";
-            this.fetchButton.UseVisualStyleBackColor = true;
-            this.fetchButton.Click += new System.EventHandler(this.FetchButton_Click);
-
+            // 
+            fetchButton.Location = new System.Drawing.Point(20, 71);
+            fetchButton.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
+            fetchButton.Name = "fetchButton";
+            fetchButton.Size = new System.Drawing.Size(125, 44);
+            fetchButton.TabIndex = 1;
+            fetchButton.Text = "Fetch";
+            fetchButton.UseVisualStyleBackColor = true;
+            fetchButton.Click += FetchButton_Click;
             // 
             // statusTextBox
-            //
-            this.statusTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
-                | System.Windows.Forms.AnchorStyles.Right)));
-            this.statusTextBox.Location = new System.Drawing.Point(12, 229);
-            this.statusTextBox.Name = "statusTextBox";
-            this.statusTextBox.ReadOnly = true;
-            this.statusTextBox.Size = new System.Drawing.Size(260, 20);
-            this.statusTextBox.TabIndex = 4;
-
-            // Initialize the form
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(284, 261);
-            this.Controls.Add(this.statusTextBox);
-            this.Controls.Add(this.fetchButton);
-            this.Controls.Add(this.urlContentTextBox);
-            this.Controls.Add(this.urlTextBox);
-            this.Controls.Add(this.fetchAsyncButton);
-            this.Name = "UrlFetcher";
-            this.Text = "Async Forms";
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            // 
+            statusTextBox.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            statusTextBox.Location = new System.Drawing.Point(20, 440);
+            statusTextBox.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
+            statusTextBox.Name = "statusTextBox";
+            statusTextBox.ReadOnly = true;
+            statusTextBox.Size = new System.Drawing.Size(431, 31);
+            statusTextBox.TabIndex = 4;
+            // 
+            // UrlFetcher
+            // 
+            AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            ClientSize = new System.Drawing.Size(473, 502);
+            Controls.Add(statusTextBox);
+            Controls.Add(fetchButton);
+            Controls.Add(urlContentTextBox);
+            Controls.Add(urlTextBox);
+            Controls.Add(fetchAsyncButton);
+            Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
+            Name = "UrlFetcher";
+            Text = "Async Forms";
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
