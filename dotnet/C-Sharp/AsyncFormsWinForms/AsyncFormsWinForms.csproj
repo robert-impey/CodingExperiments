@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>AsyncForms</RootNamespace>
+    <AssemblyName>AsyncForms</AssemblyName>
+    <AssemblyTitle>AsyncForms</AssemblyTitle>
+    <Product>AsyncForms</Product>
+    <Copyright>Copyright © 2015</Copyright>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.InteropServices.ComVisibleAttribute">
+      <_Parameter1>false</_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.InteropServices.GuidAttribute">
+      <_Parameter1>47fb2717-bb28-4700-825d-b5ed5b953efd</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>
