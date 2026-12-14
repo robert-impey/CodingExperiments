@@ -1,14 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CalculateControlDigit
 {
     internal static class ControlDigitCalculator
     {
-        internal static Tuple<int?, string> ParseAndCalculate(string input)
+        internal static (int?, string) ParseAndCalculate(string input)
         {
             int inputNumber;
             if (int.TryParse(input, out inputNumber))
@@ -17,20 +15,20 @@ namespace CalculateControlDigit
             }
             else
             {
-                return new Tuple<int?, string>(null, "Unable to parse the input!");
+                return (null, "Unable to parse the input!");
             }
         }
 
-        private static Tuple<int?, string> CheckAndCalculate(int inputNumber)
+        private static (int?, string) CheckAndCalculate(int inputNumber)
         {
             if (inputNumber < 0)
             {
-                return new Tuple<int?, string>(null, "The input number must be positive!");
+                return (null, "The input number must be positive!");
             }
 
             var result = Calculate(inputNumber);
 
-            return new Tuple<int?, string>(result, "");
+            return (result, "");
         }
 
         private static int Calculate(int inputNumber)
