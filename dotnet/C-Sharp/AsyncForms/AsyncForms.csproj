@@ -1,8 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
-    <UseWindowsForms>true</UseWindowsForms>
+    <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>AsyncForms</RootNamespace>
     <AssemblyName>AsyncForms</AssemblyName>
     <AssemblyTitle>AsyncForms</AssemblyTitle>
@@ -19,5 +18,8 @@
     <AssemblyAttribute Include="System.Runtime.InteropServices.GuidAttribute">
       <_Parameter1>47fb2717-bb28-4700-825d-b5ed5b953efd</_Parameter1>
     </AssemblyAttribute>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="GtkSharp" Version="3.24.24.95" />
   </ItemGroup>
 </Project>

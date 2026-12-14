@@ -1,5 +1,5 @@
 using System;
-using System.Windows.Forms;
+using Gtk;
 
 namespace AsyncForms
 {
@@ -9,14 +9,13 @@ namespace AsyncForms
         /// The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main()
+        static void Main(string[] args)
         {
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
+            Application.Init("AsyncForms", ref args);
 
-            // Initialize and run a new UrlFetcher() instance
             var urlFetcher = new UrlFetcher();
-            Application.Run(urlFetcher);
+            urlFetcher.ShowAll();
+            Application.Run();
         }
     }
 }
