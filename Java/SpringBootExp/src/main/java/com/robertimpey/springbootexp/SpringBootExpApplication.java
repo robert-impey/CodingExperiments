@@ -10,7 +10,7 @@ import picocli.CommandLine;
 @SpringBootApplication
 public class SpringBootExpApplication implements ApplicationRunner {
 
-    static void main(String[] args) {
+    public static void main(String[] args) {
         SpringApplication.run(SpringBootExpApplication.class, args);
     }
 
