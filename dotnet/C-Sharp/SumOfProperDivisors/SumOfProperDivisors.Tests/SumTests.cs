@@ -1,42 +1,40 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using Shouldly;
 using static SumOfProperDivisors.Lib.SumOfProperDivisors;
 
-namespace SumOfProperDivisors.Tests
+namespace SumOfProperDivisors.Tests;
+
+public class SumTests
 {
-    [TestClass]
-    public class SumTests
+    [Fact]
+    public void SumOfDivisorsOfZero()
     {
-        [TestMethod]
-        public void SumOfDivisorsOfZero()
-        {
-            Assert.AreEqual(0, Calculate(0));
-        }
+        Calculate(0).ShouldBe(0);
+    }
 
-        [TestMethod]
-        public void SumOfDivisorsOfOne()
-        {
-            Assert.AreEqual(1, Calculate(1));
-        }
+    [Fact]
+    public void SumOfDivisorsOfOne()
+    {
+        Calculate(1).ShouldBe(1);
+    }
 
-        /// <summary>
-        /// Proper divisors of 10 are
-        /// 1, 2, 5
-        /// Sum: 8
-        /// </summary>
-        [TestMethod]
-        public void SumOfDivisorsOf10()
-        {
-            Assert.AreEqual(8, Calculate(10));
-        }
+    /// <summary>
+    /// Proper divisors of 10 are
+    /// 1, 2, 5
+    /// Sum: 8
+    /// </summary>
+    [Fact]
+    public void SumOfDivisorsOf10()
+    {
+        Calculate(10).ShouldBe(8);
+    }
 
-        /// <summary>
-        /// Proper divisors of 36 are
-        /// 1 + 2 + 3 + 4 + 6 + 9 + 12 + 18 = 55 
-        /// </summary>
-        [TestMethod]
-        public void SumOfDivisorsOf36()
-        {
-            Assert.AreEqual(55, Calculate(36));
-        }
+    /// <summary>
+    /// Proper divisors of 36 are
+    /// 1 + 2 + 3 + 4 + 6 + 9 + 12 + 18 = 55 
+    /// </summary>
+    [Fact]
+    public void SumOfDivisorsOf36()
+    {
+        Calculate(36).ShouldBe(55);
     }
 }
