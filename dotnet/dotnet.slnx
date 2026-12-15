@@ -47,6 +47,7 @@
     <Project Path="C-Sharp/FormatJson/FormatJson.csproj" />
     <Project Path="C-Sharp/CalculateControlDigit/CalculateControlDigit.csproj" />
     <Project Path="C-Sharp/HelloGtkSharp/HelloGtkSharp.csproj" />
+    <Project Path="C-Sharp/MvcMovie/MvcMovie.csproj" />
   </Folder>
   <Folder Name="/C-Sharp/BalanceParentheses/">
     <Project Path="C-Sharp/BalanceParentheses/BalanceParentheses.Lib/BalanceParentheses.Lib.csproj" />
