@@ -1,0 +1,163 @@
+/* Modernized DEFAULTS */
+:root {
+    --bg-color: #b6b7bc;
+    --text-color: #696969;
+    --link-color: #034af3;
+    --hover-link: #1d60ff;
+}
+
+body {
+    background: var(--bg-color);
+    font-size: 0.8em;
+    font-family: "Helvetica Neue", "Lucida Grande", "Segoe UI", Arial, Helvetica, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+}
+
+a {
+    text-decoration: none;
+}
+
+a:link,
+a:visited {
+    color: var(--link-color);
+}
+
+a:hover {
+    color: var(--hover-link);
+}
+
+a:active {
+    color: var(--link-color);
+}
+
+/* Modernized HEADINGS */
+h1, h2, h3, h4, h5, h6 {
+    font-size: clamp(1.2em, 2vw, 1.8em);
+    color: #666666;
+    font-variant: small-caps;
+    text-transform: none;
+    font-weight: 200;
+    margin-bottom: 0;
+}
+
+h1 {
+    font-size: clamp(1.4em, 3vw, 2em);
+    padding-bottom: 0;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: clamp(1.5em, 2.8vw, 1.9em);
+    font-weight: 600;
+}
+
+h3 {
+    font-size: clamp(1.2em, 2.4vw, 1.7em);
+}
+
+/* Modernized PRIMARY LAYOUT ELEMENTS */
+.page {
+    width: min(960px, 95vw);
+    background-color: #fff;
+    margin: 20px auto 0;
+    border: 1px solid #496077;
+}
+
+.header {
+    position: relative;
+    margin: 0;
+    padding: 0.8em 0;
+    background: #4b6c9e;
+    width: 100%;
+}
+
+.header h1 {
+    font-weight: 700;
+    margin: 0;
+    padding: 0 20px 0 0;
+    color: #f9f9f9;
+    border: none;
+    line-height: 1.6em;
+    font-size: clamp(1.8em, 4vw, 3em);
+}
+
+.main {
+    padding: 0 1rem;
+    margin: 1rem;
+    min-height: calc(420px - 2rem);
+}
+
+.leftCol {
+    width: min(200px, 5vw);
+    min-height: min(200px, 30vh);
+}
+
+/* Modernized TAB MENU */
+.menu {
+    padding: 1rem;
+}
+
+.menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu ul li a,
+.menu ul li a:visited {
+    background-color: #465c71;
+    border: 1px solid #4e667d;
+    color: #dde4ec;
+    display: block;
+    line-height: 1.35em;
+    padding: 0.8rem 2rem;
+    text-decoration: none;
+}
+
+.menu ul li a:hover {
+    background-color: #bfcbd6;
+    color: #465c71;
+}
+
+/* Modernized FORM ELEMENTS */
+fieldset {
+    margin: 1em 0;
+    padding: 1em;
+    border: 1px solid #ccc;
+}
+
+fieldset p {
+    margin: 0.2rem 1rem 1rem;
+}
+
+legend {
+    font-size: 1.1em;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+}
+
+/* Modernized MISC */
+.clear {
+    clear: both;
+}
+
+.title {
+    display: block;
+    float: left;
+    text-align: left;
+    width: auto;
+}
+
+.failureNotification {
+    font-size: clamp(1em, 2vw, 1.5em);
+    color: Red;
+}
+
+/* Utility classes for static pages */
+.text-center { text-align: center; }
+.mt-1 { margin-top: 0.5rem; }
+.mb-1 { margin-bottom: 0.5rem; }
+.p-3 { padding: 0.75rem; }
+.bg-white { background-color: #fff; }

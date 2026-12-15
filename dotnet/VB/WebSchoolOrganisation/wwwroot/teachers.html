@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Teachers</title>
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/site-nav.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        #addNewTeacher {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .form-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        label {
+            font-weight: bold;
+        }
+        select, input[type="text"] {
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        .error-message {
+            color: red;
+            margin-top: 5px;
+            font-size: 0.9em;
+        }
+        #resultLabel {
+            padding: 10px;
+            border: 1px solid #ddd;
+            min-height: 24px;
+            margin-top: 10px;
+        }
+        .grid-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <nav data-site-nav></nav>
+
+    <div id="addNewTeacher">
+        <form id="teacherForm" novalidate>
+            <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" required aria-required="true" />
+            </div>
+            <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" required aria-required="true" />
+            </div>
+            <div class="form-group">
+                <label for="nationality">Nationality</label>
+                <select id="nationality" name="nationality" required aria-required="true">
+                    <option value="">Select a nationality</option>
+                </select>
+            </div>
+            <button type="submit" id="addNewTeacherButton">Add</button>
+            <div id="errorMessage" class="error-message" role="alert"></div>
+        </form>
+    </div>
+
+    <div id="resultLabel" aria-live="polite">Enter a name to preview it here.</div>
+
+    <div class="grid-container">
+        <h2>Teachers</h2>
+        <ul id="teachersList"></ul>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('teacherForm');
+            const resultLabel = document.getElementById('resultLabel');
+            const teachersList = document.getElementById('teachersList');
+            const errorMessage = document.getElementById('errorMessage');
+
+            fetch('/api/countries')
+                .then(response => {
+                    if (!response.ok) throw new Error('Unable to load nationalities.');
+                    return response.json();
+                })
+                .then(countries => {
+                    const select = document.getElementById('nationality');
+                    countries.forEach(country => {
+                        const option = document.createElement('option');
+                        option.value = country.id;
+                        option.textContent = country.name;
+                        select.appendChild(option);
+                    });
+                })
+                .catch(error => {
+                    errorMessage.textContent = error.message;
+                });
+
+            fetch('/api/teachers')
+                .then(response => {
+                    if (!response.ok) throw new Error('Unable to load the teacher list.');
+                    return response.json();
+                })
+                .then(teachers => {
+                    teachers.forEach(name => {
+                        const item = document.createElement('li');
+                        item.textContent = name;
+                        teachersList.appendChild(item);
+                    });
+                })
+                .catch(error => {
+                    resultLabel.textContent = error.message;
+                });
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const firstName = document.getElementById('firstName').value.trim();
+                const lastName = document.getElementById('lastName').value.trim();
+
+                if (!firstName || !lastName) {
+                    errorMessage.textContent = 'Enter both a first and last name.';
+                    return;
+                }
+
+                errorMessage.textContent = '';
+                resultLabel.textContent = `${firstName} ${lastName}`;
+            });
+        });
+    </script>
+</body>
+</html>
