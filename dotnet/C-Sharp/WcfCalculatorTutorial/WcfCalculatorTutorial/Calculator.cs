@@ -1,11 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+using System;
+using Microsoft.ServiceModel.Samples;
 
 namespace Microsoft.ServiceModel.Samples
 {
-    class Calculator : ICalculator
+    public class Calculator : ICalculator
     {
         public double Add(double n1, double n2)
         {

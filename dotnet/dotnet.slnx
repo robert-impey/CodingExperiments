@@ -194,4 +194,8 @@
     <Project Path="C-Sharp/ValueVsReferenceTypes/Mutation/Mutation.csproj" />
     <Project Path="C-Sharp/ValueVsReferenceTypes/ValueVsReferenceTypes/ValueVsReferenceTypes.csproj" />
   </Folder>
+  <Folder Name="/C-Sharp/WcfCalculatorTutorial/">
+    <Project Path="C-Sharp/WcfCalculatorTutorial/Client/Client.csproj" />
+    <Project Path="C-Sharp/WcfCalculatorTutorial/WcfCalculatorTutorial/WcfCalculatorTutorial.csproj" />
+  </Folder>
 </Solution>

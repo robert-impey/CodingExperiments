@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+using System;
 using System.ServiceModel;
 
 namespace Client
@@ -10,7 +7,9 @@ namespace Client
     {
         static void Main(string[] args)
         {
-            var client = new CalculatorClient();
+            var binding = new WSHttpBinding(SecurityMode.None);
+            var endpoint = new EndpointAddress("http://localhost:8000/ServiceModelSamples/Service/CalculatorService");
+            var client = new CalculatorClient(binding, endpoint);
 
             // Step 2: Call the service operations.
             // Call the Add service operation.
@@ -38,8 +37,7 @@ namespace Client
             Console.WriteLine("Divide({0},{1}) = {2}", value1, value2, result);
 
             //Step 3: Closing the client gracefully closes the connection and cleans up resources.
-            client.Close();
-
+            ((ICommunicationObject)client).Close();
 
             Console.WriteLine();
             Console.WriteLine("Press <ENTER> to terminate client.");
