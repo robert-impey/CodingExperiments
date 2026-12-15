@@ -4,8 +4,3 @@
   (display "Hello, world!")
   (newline)
 )
-
-
-
-
-
