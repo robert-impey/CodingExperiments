@@ -149,6 +149,7 @@
     <Project Path="VB/LINQFilesLister/LINQFilesLister.vbproj" />
     <Project Path="VB/LogParser/LogParser.vbproj" />
     <Project Path="VB/WhichForm/WhichForm.vbproj" />
+    <Project Path="VB/SchoolOrganisation/SchoolOrganisation.vbproj" />
   </Folder>
   <Folder Name="/VB/MyGrep/">
     <Project Path="VB/MyGrep/MyGrep/MyGrep.vbproj" />

@@ -1,4 +1,3 @@
-﻿
 Class SchoolClass
     Public Sub New()
 

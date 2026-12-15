@@ -1,4 +1,4 @@
-﻿Public Class MainForm
+Public Class MainForm
     Private teachers As New List(Of Teacher)
     Private schoolClasses As New List(Of SchoolClass)
 
