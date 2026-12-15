@@ -1,14 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Linq;
 using ToDoApi.Models;
 
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-
 namespace ToDoApi.Controllers
 {
     [Route("api/[controller]")]
-    public class ToDoController : Controller
+    public class ToDoController : ControllerBase
     {
         private readonly ToDoContext _context;
 
@@ -24,9 +22,10 @@ namespace ToDoApi.Controllers
         }
 
         [HttpGet]
-        public IEnumerable<ToDoItem> GetAll()
+        public IActionResult GetAll()
         {
-            return _context.ToDoItems.ToList();
+            var items = _context.ToDoItems.ToList();
+            return Ok(items);
         }
 
         [HttpGet("{id}", Name = "GetTodo")]
@@ -37,7 +36,7 @@ namespace ToDoApi.Controllers
             {
                 return NotFound();
             }
-            return new ObjectResult(item);
+            return Ok(item);
         }
 
         [HttpPost]
@@ -62,18 +61,19 @@ namespace ToDoApi.Controllers
                 return BadRequest();
             }
 
-            var todo = _context.ToDoItems.FirstOrDefault(t => t.Id == id);
-            if (todo == null)
+            var existingTodo = _context.ToDoItems.FirstOrDefault(t => t.Id == id);
+            if (existingTodo == null)
             {
                 return NotFound();
             }
 
-            todo.IsComplete = item.IsComplete;
-            todo.Name = item.Name;
+            existingTodo.IsComplete = item.IsComplete;
+            existingTodo.Name = item.Name;
 
-            _context.ToDoItems.Update(todo);
+            _context.ToDoItems.Update(existingTodo);
             _context.SaveChanges();
-            return new NoContentResult();
+
+            return NoContent();
         }
 
         [HttpDelete("{id}")]
@@ -87,7 +87,8 @@ namespace ToDoApi.Controllers
 
             _context.ToDoItems.Remove(todo);
             _context.SaveChanges();
-            return new NoContentResult();
+
+            return NoContent();
         }
     }
 }

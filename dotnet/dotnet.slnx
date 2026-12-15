@@ -48,6 +48,7 @@
     <Project Path="C-Sharp/CalculateControlDigit/CalculateControlDigit.csproj" />
     <Project Path="C-Sharp/HelloGtkSharp/HelloGtkSharp.csproj" />
     <Project Path="C-Sharp/MvcMovie/MvcMovie.csproj" />
+    <Project Path="C-Sharp/ToDoApi/ToDoApi.csproj" />
   </Folder>
   <Folder Name="/C-Sharp/BalanceParentheses/">
     <Project Path="C-Sharp/BalanceParentheses/BalanceParentheses.Lib/BalanceParentheses.Lib.csproj" />
