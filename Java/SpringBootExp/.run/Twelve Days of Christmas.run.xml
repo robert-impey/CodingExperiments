@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Twelve Days of Christmas" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <module name="SpringBootExp" />
+    <option name="PROGRAM_PARAMETERS" value="twelve-days-of-christmas" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.robertimpey.springbootexp.SpringBootExpApplication" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
