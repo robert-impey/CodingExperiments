@@ -1,19 +1,26 @@
-package com.robertimpey;
+package com.robertimpey.springbootexp;
 
-public class SumIf357 {
-    public static void main(String[] args) {
-        int[] ns = new int[]{0, 1, 3, 5, 7, 10, 50, 100};
+import java.util.concurrent.Callable;
 
-        for (int n : ns) {
-            System.out.printf("n = %d, sum = %d, sum TR = %d, sum WL = %d\n",
+import picocli.CommandLine.Command;
+
+@Command(name = "sum-if-357", mixinStandardHelpOptions = true, description = "Sum numbers divisible by 3, 5, or 7")
+public class SumIf357Command implements Callable<Integer> {
+    private static final int[] VALUES = {0, 1, 3, 5, 7, 10, 50, 100};
+
+    @Override
+    public Integer call() throws Exception {
+        for (int n : VALUES) {
+            System.out.printf("n = %d, sum = %d, sum TR = %d, sum WL = %d%n",
                     n,
                     findSum(n),
                     findSumTr(n),
                     findSumWl(n));
         }
+        return 0;
     }
 
-    private static int findSum(int n) {
+    static int findSum(int n) {
         return findSumAcc(n, 0);
     }
 
@@ -21,15 +28,13 @@ public class SumIf357 {
         if (n <= 0) {
             return acc;
         }
-
         if (testN(n)) {
             return findSumAcc(n - 1, acc + n);
         }
-
         return findSumAcc(n - 1, acc);
     }
 
-    private static int findSumTr(int n) {
+    static int findSumTr(int n) {
         return findSumAccTr(n, 0);
     }
 
@@ -37,15 +42,13 @@ public class SumIf357 {
         if (n <= 0) {
             return acc;
         }
-
         if (testN(n)) {
             acc += n;
         }
-
         return findSumAccTr(n - 1, acc);
     }
 
-    private static int findSumWl(int n) {
+    static int findSumWl(int n) {
         int sum = 0;
         while (n > 0) {
             if (testN(n)) {
@@ -53,7 +56,6 @@ public class SumIf357 {
             }
             n--;
         }
-
         return sum;
     }
 
