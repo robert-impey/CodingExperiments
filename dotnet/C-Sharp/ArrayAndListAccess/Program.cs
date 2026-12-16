@@ -1,4 +1,6 @@
-﻿using CommandLine;
+﻿using Spectre.Console;
+using Spectre.Console.Cli;
+using System.ComponentModel;
 using System.Diagnostics;
 using static System.Console;
 
@@ -6,28 +8,53 @@ namespace ArrayAndListAccess;
 
 class Program
 {
-    static void Main(string[] args)
+    private sealed class Options : CommandSettings
     {
-        Parser.Default.ParseArguments<Options>(args)
-            .WithParsed(options =>
-            {
-                WriteLine($"Experimenting with a sequence of {options.SizeOfSequence} numbers.");
+        [CommandOption("-S|--sizeOfSequence <SIZE>")]
+        [Description("The size of the sequence.")]
+        public int? SizeOfSequence { get; set; }
 
-                TestEmpty(options.SizeOfSequence, options.NumberOfAccesses);
-                TestArray(options.SizeOfSequence, options.NumberOfAccesses);
-                TestList(options.SizeOfSequence, options.NumberOfAccesses);
-                TestListElementAt(options.SizeOfSequence, options.NumberOfAccesses);
-                TestLinkedList(options.SizeOfSequence, options.NumberOfAccesses);
-            });
+        [CommandOption("-A|--numberOfAccesses <ACCESS_COUNT>")]
+        [Description("The number of accesses.")]
+        public int? NumberOfAccesses { get; set; }
+
+        public override ValidationResult Validate()
+        {
+            if (!SizeOfSequence.HasValue)
+            {
+                return ValidationResult.Error("The size of the sequence is required.");
+            }
+
+            if (!NumberOfAccesses.HasValue)
+            {
+                return ValidationResult.Error("The number of accesses is required.");
+            }
+
+            return ValidationResult.Success();
+        }
     }
 
-    private sealed class Options
+    private sealed class AccessCommand : Command<Options>
     {
-        [Option('S', "sizeOfSequence", Required = true)]
-        public int SizeOfSequence { get; set; }
+        public override int Execute(CommandContext context, Options settings, CancellationToken cancellationToken)
+        {
+            WriteLine($"Experimenting with a sequence of {settings.SizeOfSequence!.Value} numbers.");
 
-        [Option('A', "numberOfAccesses", Required = true)]
-        public int NumberOfAccesses { get; set; }
+            TestEmpty(settings.SizeOfSequence.Value, settings.NumberOfAccesses.Value);
+            TestArray(settings.SizeOfSequence.Value, settings.NumberOfAccesses.Value);
+            TestList(settings.SizeOfSequence.Value, settings.NumberOfAccesses.Value);
+            TestListElementAt(settings.SizeOfSequence.Value, settings.NumberOfAccesses.Value);
+            TestLinkedList(settings.SizeOfSequence.Value, settings.NumberOfAccesses.Value);
+
+            return 0;
+        }
+    }
+
+    static int Main(string[] args)
+    {
+        var app = new CommandApp<AccessCommand>();
+        app.Configure(config => config.SetApplicationName("ArrayAndListAccess"));
+        return app.Run(args);
     }
 
     private static void TestEmpty(int sizeOfSequence, int numberOfAccesses)
