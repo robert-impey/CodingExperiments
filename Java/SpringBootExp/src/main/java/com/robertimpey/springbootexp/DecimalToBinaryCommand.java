@@ -1,21 +1,14 @@
-package com.robertimpey;
+package com.robertimpey.springbootexp;
+
+import picocli.CommandLine;
+import picocli.CommandLine.Command;
+import java.util.concurrent.Callable;
 
 /**
  * @author Robert Impey
  */
-public class DecimalToBinary {
-    public static void main(String[] args) {
-        System.out.println("Simple Approach");
-        for (int i = 0; i <= 7; i++) {
-            System.out.printf("%d\t%s\n", i, decimalToBinary(i));
-        }
-
-        System.out.println("Recursive Approach");
-        int bits = 8;
-        for (int i = 0; i <= Math.pow(2, bits) - 1; i++) {
-            System.out.printf("%d\t%s\n", i, decimalToBinaryRecursive(i));
-        }
-    }
+@Command(name = "decimal-to-binary", mixinStandardHelpOptions = true)
+public class DecimalToBinaryCommand implements Callable<Integer> {
 
     private static String decimalToBinary(int input) {
         if (input < 0 || input > 7) {
@@ -104,5 +97,20 @@ public class DecimalToBinary {
             result.append('0');
             return decimalToBinaryRecursiveHelper(input, midpoint, Math.abs(delta) / -2, result);
         }
+    }
+
+    @Override
+    public Integer call() throws Exception {
+        System.out.println("Simple Approach");
+        for (int i = 0; i <= 7; i++) {
+            System.out.printf("%d\t%s\n", i, decimalToBinary(i));
+        }
+
+        System.out.println("Recursive Approach");
+        int bits = 8;
+        for (int i = 0; i <= Math.pow(2, bits) - 1; i++) {
+            System.out.printf("%d\t%s\n", i, decimalToBinaryRecursive(i));
+        }
+        return 0;
     }
 }
