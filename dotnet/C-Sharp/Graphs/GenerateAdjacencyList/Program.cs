@@ -1,43 +1,51 @@
-﻿using CommandLine;
-using Graphs;
-using static System.Console;
+﻿using Graphs;
+using Spectre.Console.Cli;
+using System.ComponentModel;
+using System.Threading;
 
 namespace GenerateAdjacencyList
 {
     class Program
     {
-        static void Main(string[] args)
+        private sealed class Options : CommandSettings
         {
-            Parser.Default.ParseArguments<Options>(args)
-               .WithNotParsed(_ =>
-               {
-                   WriteLine("Unable to parse the args!");
-               })
-               .WithParsed(opt =>
-               {
-                   var graph = GraphGenerator.Generate(opt.Size, opt.Threshold);
+            [CommandOption("-s|--size <SIZE>")]
+            [Description("The size of the graph")]
+            public int Size { get; set; } = 5;
 
-                   if (opt.Bidirectional)
-                   {
-                       DotPrinter.PrintBidirectional(graph);
-                   }
-                   else
-                   {
-                       DotPrinter.Print(graph);
-                   }
-               });
+            [CommandOption("-t|--threshold <THRESHOLD>")]
+            [Description("The threshold for an edge")]
+            public double Threshold { get; set; } = 0.3;
+
+            [CommandOption("-b|--bidi")]
+            [Description("Edges are considered bidirectional")]
+            public bool Bidirectional { get; set; }
         }
-    }
 
-    internal class Options
-    {
-        [Option('s', "size", Default = 5, HelpText = "The size of the graph")]
-        public int Size { get; set; }
+        private sealed class GenerateCommand : Command<Options>
+        {
+            public override int Execute(CommandContext context, Options settings, CancellationToken cancellationToken)
+            {
+                var graph = GraphGenerator.Generate(settings.Size, settings.Threshold);
 
-        [Option('t', "threshold", Default = 0.3, HelpText = "The threshold for an edge")]
-        public double Threshold { get; set; }
+                if (settings.Bidirectional)
+                {
+                    DotPrinter.PrintBidirectional(graph);
+                }
+                else
+                {
+                    DotPrinter.Print(graph);
+                }
 
-        [Option('b', "bidi", Default = false, HelpText = "Edges are considered bidirectional")]
-        public bool Bidirectional { get; set; }
+                return 0;
+            }
+        }
+
+        static int Main(string[] args)
+        {
+            var app = new CommandApp<GenerateCommand>();
+            app.Configure(config => config.SetApplicationName("GenerateAdjacencyList"));
+            return app.Run(args);
+        }
     }
 }

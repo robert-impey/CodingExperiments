@@ -1,47 +1,56 @@
-﻿using CommandLine;
+﻿using Spectre.Console.Cli;
 using System;
+using System.ComponentModel;
 using System.IO;
-using static System.Console;
+using System.Threading;
 
 namespace GenerateRandomIntsFile
 {
     class Program
     {
-        static void Main(string[] args)
+        private sealed class Options : CommandSettings
         {
-            Parser.Default.ParseArguments<Options>(args)
-                .WithNotParsed(_ =>
-                {
-                    WriteLine("Unable to parse the args!");
-                })
-                .WithParsed(opt =>
-                {
-                    var fileName = Path.Combine(opt.Directory, $"rand_{opt.Min}_{opt.Max}_{opt.Number}.txt");
+            [CommandOption("-m|--max <MAX>")]
+            [Description("The max random number.")]
+            public int Max { get; set; } = int.MaxValue;
 
-                    using (var outputFile = new StreamWriter(fileName))
-                    {
-                        var prng = new Random();
-                        for (var i = 0; i < opt.Number; i++)
-                        {
-                            outputFile.WriteLine(prng.Next(opt.Min, opt.Max));
-                        }
-                    }
-                });
+            [CommandOption("-n|--min <MIN>")]
+            [Description("The min random number.")]
+            public int Min { get; set; } = int.MinValue;
+
+            [CommandOption("-r|--number <NUMBER>")]
+            [Description("The number of numbers to generate.")]
+            public int Number { get; set; } = 100000;
+
+            [CommandOption("-d|--directory <DIRECTORY>")]
+            [Description("The directory in which to save the file.")]
+            public string Directory { get; set; } = ".";
         }
-    }
 
-    internal class Options
-    {
-        [Option('m', "max", Default = int.MaxValue, HelpText = "The max random number.")]
-        public int Max { get; set; }
+        private sealed class GenerateCommand : Command<Options>
+        {
+            public override int Execute(CommandContext context, Options settings, CancellationToken cancellationToken)
+            {
+                var fileName = Path.Combine(settings.Directory, $"rand_{settings.Min}_{settings.Max}_{settings.Number}.txt");
 
-        [Option('n', "min", Default = int.MinValue, HelpText = "The min random number.")]
-        public int Min { get; set; }
+                using (var outputFile = new StreamWriter(fileName))
+                {
+                    var prng = new Random();
+                    for (var i = 0; i < settings.Number; i++)
+                    {
+                        outputFile.WriteLine(prng.Next(settings.Min, settings.Max));
+                    }
+                }
 
-        [Option('r', "number", Default = 100000, HelpText = "The number of numbers to generate.")]
-        public int Number { get; set; }
+                return 0;
+            }
+        }
 
-        [Option('d', "directory", Default = ".", HelpText = "The directory in which to save the file.")]
-        public string Directory { get; set; }
+        static int Main(string[] args)
+        {
+            var app = new CommandApp<GenerateCommand>();
+            app.Configure(config => config.SetApplicationName("GenerateRandomIntsFile"));
+            return app.Run(args);
+        }
     }
 }
