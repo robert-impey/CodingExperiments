@@ -15,7 +15,6 @@ bool isPermutation(String first, String second) {
     return false;
   }
 
-  // C# compares UTF-16 code units, not Unicode scalar values.
   final firstUnits = first.codeUnits.toList()..sort();
   final secondUnits = second.codeUnits.toList()..sort();
   for (var i = 0; i < firstUnits.length; i++) {
