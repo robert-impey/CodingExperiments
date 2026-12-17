@@ -1,65 +1,99 @@
-import 'dart:io';
-
 import 'package:dart_experiments/permutations.dart';
 import 'package:test/test.dart';
 
+import 'cli_test_utils.dart';
+
+const _script = 'bin/permutations.dart';
+
 void main() {
-  final counts = [
-    (PermutationRule.threePairs, 'three-pairs', 1000),
-    (PermutationRule.threeUnequalPairs, 'three-unequal-pairs', 720),
-    (PermutationRule.threeAscendingPairs, 'three-ascending-pairs', 220),
-    (
-      PermutationRule.threeStrictlyAscendingPairs,
-      'three-strictly-ascending-pairs',
-      120,
-    ),
-  ];
-
-  for (final (rule, argument, matching) in counts) {
-    test('$argument library count', () {
-      final result = countPermutations(rule);
-      expect(result.matching, matching);
-      expect(result.total, 1000000);
-    });
-
-    test('$argument command', () async {
-      final result = await Process.run(
-        Platform.resolvedExecutable,
-        ['bin/permutations.dart', 'count', argument],
+  group('CLI', () {
+    test('three-pairs command', () async {
+      await expectCliOutput(
+        _script,
+        ['count', 'three-pairs'],
+        'Matching Count: 1000\nTotal Count: 1000000\n',
       );
-      expect(result.exitCode, 0);
-      expect(
-          result.stdout, 'Matching Count: $matching\nTotal Count: 1000000\n');
-      expect(result.stderr, isEmpty);
     });
-  }
 
-  final invalidCases = [
-    (<String>[], 'Tell me what to do!\n'),
-    (['unknown'], 'Unrecognised action!\n'),
-    (['Count'], 'Unrecognised action!\n'),
-    (['count'], 'What do you want me to count?\n'),
-    (['count', 'unknown'], 'Unrecognised thing to count!\n'),
-  ];
-  for (final (args, expected) in invalidCases) {
-    test('command arguments $args', () async {
-      final result = await Process.run(
-        Platform.resolvedExecutable,
-        ['bin/permutations.dart', ...args],
+    test('three-unequal-pairs command', () async {
+      await expectCliOutput(
+        _script,
+        ['count', 'three-unequal-pairs'],
+        'Matching Count: 720\nTotal Count: 1000000\n',
       );
-      expect(result.exitCode, 0);
-      expect(result.stdout, expected);
-      expect(result.stderr, isEmpty);
     });
-  }
 
-  test('extra arguments are ignored', () async {
-    final result = await Process.run(
-      Platform.resolvedExecutable,
-      ['bin/permutations.dart', 'count', 'three-pairs', 'ignored'],
-    );
-    expect(result.exitCode, 0);
-    expect(result.stdout, 'Matching Count: 1000\nTotal Count: 1000000\n');
-    expect(result.stderr, isEmpty);
+    test('three-ascending-pairs command', () async {
+      await expectCliOutput(
+        _script,
+        ['count', 'three-ascending-pairs'],
+        'Matching Count: 220\nTotal Count: 1000000\n',
+      );
+    });
+
+    test('three-strictly-ascending-pairs command', () async {
+      await expectCliOutput(
+        _script,
+        ['count', 'three-strictly-ascending-pairs'],
+        'Matching Count: 120\nTotal Count: 1000000\n',
+      );
+    });
+
+    test('no arguments', () async {
+      await expectCliOutput(_script, [], 'Tell me what to do!\n');
+    });
+
+    test('unknown action', () async {
+      await expectCliOutput(_script, ['unknown'], 'Unrecognised action!\n');
+    });
+
+    test('case-sensitive action', () async {
+      await expectCliOutput(_script, ['Count'], 'Unrecognised action!\n');
+    });
+
+    test('missing count', () async {
+      await expectCliOutput(
+          _script, ['count'], 'What do you want me to count?\n');
+    });
+
+    test('unknown count', () async {
+      await expectCliOutput(
+        _script,
+        ['count', 'unknown'],
+        'Unrecognised thing to count!\n',
+      );
+    });
+
+    test('extra arguments are ignored', () async {
+      await expectCliOutput(
+        _script,
+        ['count', 'three-pairs', 'ignored'],
+        'Matching Count: 1000\nTotal Count: 1000000\n',
+      );
+    });
   });
+
+  group('countPermutations', () {
+    test('three-pairs library count', () {
+      expectPermutationCount(PermutationRule.threePairs, 1000);
+    });
+
+    test('three-unequal-pairs library count', () {
+      expectPermutationCount(PermutationRule.threeUnequalPairs, 720);
+    });
+
+    test('three-ascending-pairs library count', () {
+      expectPermutationCount(PermutationRule.threeAscendingPairs, 220);
+    });
+
+    test('three-strictly-ascending-pairs library count', () {
+      expectPermutationCount(PermutationRule.threeStrictlyAscendingPairs, 120);
+    });
+  });
+}
+
+void expectPermutationCount(PermutationRule rule, int matching) {
+  final result = countPermutations(rule);
+  expect(result.matching, matching);
+  expect(result.total, 1000000);
 }

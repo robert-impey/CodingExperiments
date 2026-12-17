@@ -1,13 +1,15 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:test/test.dart';
+
 import '../bin/is_permutation.dart' as app;
+import 'cli_test_utils.dart';
+
+const _script = 'bin/is_permutation.dart';
 
 void main() {
   group('CLI', () {
     test('matching words', () async {
       await expectCliOutput(
+        _script,
         ['lemon', 'melon'],
         "Is 'lemon' a permutation of 'melon'? True\n",
       );
@@ -15,32 +17,37 @@ void main() {
 
     test('different words', () async {
       await expectCliOutput(
+        _script,
         ['lemon', 'apple'],
         "Is 'lemon' a permutation of 'apple'? False\n",
       );
     });
 
     test('no arguments', () async {
-      await expectCliOutput([], 'Please give me two strings!\n');
+      await expectCliOutput(_script, [], 'Please give me two strings!\n');
     });
 
     test('one argument', () async {
-      await expectCliOutput(['lemon'], 'Please give me two strings!\n');
+      await expectCliOutput(
+          _script, ['lemon'], 'Please give me two strings!\n');
     });
 
     test('too many arguments', () async {
       await expectCliOutput(
+        _script,
         ['a', 'b', 'c'],
         'Please give me two strings!\n',
       );
     });
 
     test('empty strings', () async {
-      await expectCliOutput(['', ''], "Is '' a permutation of ''? True\n");
+      await expectCliOutput(
+          _script, ['', ''], "Is '' a permutation of ''? True\n");
     });
 
     test('different lengths', () async {
       await expectCliOutput(
+        _script,
         ['aa', 'a'],
         "Is 'aa' a permutation of 'a'? False\n",
       );
@@ -48,6 +55,7 @@ void main() {
 
     test('repeated characters', () async {
       await expectCliOutput(
+        _script,
         ['aab', 'abb'],
         "Is 'aab' a permutation of 'abb'? False\n",
       );
@@ -55,6 +63,7 @@ void main() {
 
     test('case sensitivity', () async {
       await expectCliOutput(
+        _script,
         ['Ab', 'ba'],
         "Is 'Ab' a permutation of 'ba'? False\n",
       );
@@ -62,6 +71,7 @@ void main() {
 
     test('UTF-16 code units', () async {
       await expectCliOutput(
+        _script,
         ['\u{1F600}\u{20000}', '\u{1F400}\u{20200}'],
         "Is '\u{1F600}\u{20000}' a permutation of '\u{1F400}\u{20200}'? True\n",
       );
@@ -100,15 +110,4 @@ void main() {
       );
     });
   });
-}
-
-Future<void> expectCliOutput(List<String> args, String expected) async {
-  final result = await Process.run(
-    Platform.resolvedExecutable,
-    ['bin/is_permutation.dart', ...args],
-    stdoutEncoding: utf8,
-  );
-  expect(result.exitCode, 0);
-  expect((result.stdout as String).replaceAll('\r\n', '\n'), expected);
-  expect(result.stderr, isEmpty);
 }
