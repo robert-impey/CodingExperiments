@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Is Permutation | True" type="DartCommandLineRunConfigurationType" factoryName="Dart Command Line Application">
+    <option name="filePath" value="$PROJECT_DIR$/bin/is_permutation.dart" />
+    <option name="arguments" value="lemon melon" />
+    <method v="2" />
+  </configuration>
+</component>
