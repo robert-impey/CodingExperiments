@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Switch Vs If" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <module name="SpringBootExp" />
+    <option name="PROGRAM_PARAMETERS" value="switch-vs-if" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.robertimpey.springbootexp.SpringBootExpApplication" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
