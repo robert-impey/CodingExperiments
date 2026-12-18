@@ -1,4 +1,4 @@
-package com.robertimpey.springbootexp;
+package com.robertimpey.springbootexp.blockingqueue;
 
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.CountDownLatch;

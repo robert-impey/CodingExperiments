@@ -2,6 +2,8 @@ package com.robertimpey.springbootexp;
 
 import java.util.concurrent.Callable;
 
+import com.robertimpey.springbootexp.blockingqueue.Consumer;
+import com.robertimpey.springbootexp.blockingqueue.Producer;
 import picocli.CommandLine.Command;
 
 @Command(name = "blocking-queue", mixinStandardHelpOptions = true, description = "Run a blocking queue producer-consumer experiment")
