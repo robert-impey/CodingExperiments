@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Reverse String" type="DartCommandLineRunConfigurationType" factoryName="Dart Command Line Application">
+    <option name="filePath" value="$PROJECT_DIR$/bin/reverse_string.dart" />
+    <option name="arguments" value="one two three madamimadam" />
+    <method v="2" />
+  </configuration>
+</component>
