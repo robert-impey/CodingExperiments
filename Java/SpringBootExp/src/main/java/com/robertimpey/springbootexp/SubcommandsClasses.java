@@ -15,12 +15,13 @@ import picocli.CommandLine.Command;
     DecimalToBinaryCommand.class,
     MicawberCommand.class,
     SumCommand.class,
-    SwitchVsIfCommand.class
+    SwitchVsIfCommand.class,
+    BlockingQueueCommand.class
 }, mixinStandardHelpOptions = true, description = "Subcommands for Java Experiments.")
 public class SubcommandsClasses implements Callable<Integer> {
     @Override
     public Integer call() throws Exception {
-        System.out.println("Subcommand needed: 'fivel', 'binary-search', 'tree-sort', 'gcd', 'sum-if-357', 'twelve-days-of-christmas', 'differencing', 'decimal-to-binary', 'micawber', 'sum', 'switch-vs-if'");
+        System.out.println("Subcommand needed: 'fivel', 'binary-search', 'tree-sort', 'gcd', 'sum-if-357', 'twelve-days-of-christmas', 'differencing', 'decimal-to-binary', 'micawber', 'sum', 'switch-vs-if', 'blocking-queue'");
         return 0;
     }
 }

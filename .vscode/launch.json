@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-SpringBootExpApplication<com.robertimpey-SpringBootExp>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.robertimpey.springbootexp.SpringBootExpApplication",
+            "projectName": "com.robertimpey-SpringBootExp",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
