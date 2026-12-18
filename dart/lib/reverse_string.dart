@@ -4,18 +4,18 @@ import 'package:characters/characters.dart';
 // This maintains the algorithmic focus of the original experiment.
 String reverseStringAlgorithm(String input) {
   // Using List<String> to simulate Stack functionality for pedagogical purposes.
-  var charStack = <String>[];
+  var graphemeStack = <String>[];
 
   // 1. Push: Preserve Unicode grapheme clusters instead of splitting surrogate pairs.
   for (var char in input.characters) {
-    charStack.add(char);
+    graphemeStack.add(char);
   }
 
   // 2. Pop: Build the result string by popping characters off the stack (LIFO).
   StringBuffer reversedString = StringBuffer();
-  while (charStack.isNotEmpty) {
+  while (graphemeStack.isNotEmpty) {
     // Simulate 'Pop': Get and remove the last element added.
-    var char = charStack.removeLast();
+    var char = graphemeStack.removeLast();
     reversedString.write(char);
   }
 
