@@ -2,5 +2,8 @@ name: dart_experiments
 environment:
   sdk: '>=3.0.0 <4.0.0'
 
+dependencies:
+  characters: ^1.4.0
+
 dev_dependencies:
   test: ^1.32.0
