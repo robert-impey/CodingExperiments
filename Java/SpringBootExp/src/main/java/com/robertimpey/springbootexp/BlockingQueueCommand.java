@@ -25,57 +25,34 @@ public class BlockingQueueCommand implements Callable<Integer> {
         
         long start = System.nanoTime();
         java.util.concurrent.ThreadFactory threadFactory = java.util.concurrent.Executors.defaultThreadFactory();
-        java.util.concurrent.CountDownLatch startLatch = new java.util.concurrent.CountDownLatch(1);
-        java.util.concurrent.atomic.AtomicInteger messagesReceived = new java.util.concurrent.atomic.AtomicInteger();
-        
-        Thread consumer = threadFactory.newThread(() -> {
-            try {
-                startLatch.await();
-                while (producingCountDownLatch.getCount() > 0 || !queue.isEmpty()) {
-                    queue.take();
-                    messagesReceived.incrementAndGet();
-                }
-            } catch (InterruptedException ex) {
-                Thread.currentThread().interrupt();
-            } finally {
-                consumingCountDownLatch.countDown();
-            }
-        });
-        consumer.start();
-        
+        Consumer consumer = new Consumer(queue, producingCountDownLatch, consumingCountDownLatch);
+        Thread consumerThread = threadFactory.newThread(consumer);
+        consumerThread.start();
+
         java.util.List<Thread> producers = new java.util.ArrayList<>(numberOfProducers);
         for (int producerId = 0; producerId < numberOfProducers; producerId++) {
-            int id = producerId;
-            Thread producer = threadFactory.newThread(() -> {
-                try {
-                    startLatch.await();
-                    for (int messageId = 0; messageId < numberOfMessages; messageId++) {
-                        queue.put(id + " " + messageId);
-                    }
-                } catch (InterruptedException ex) {
-                    Thread.currentThread().interrupt();
-                } finally {
-                    producingCountDownLatch.countDown();
-                }
-            });
-            producers.add(producer);
-            producer.start();
+            Producer producer = new Producer(
+                producerId,
+                numberOfMessages,
+                queue,
+                producingCountDownLatch);
+            Thread producerThread = threadFactory.newThread(producer);
+            producers.add(producerThread);
+            producerThread.start();
         }
-        
-        startLatch.countDown();
         try {
             consumingCountDownLatch.await();
             for (Thread producer : producers) {
                 producer.join();
             }
-            consumer.join();
+            consumerThread.join();
         } catch (InterruptedException ex) {
             Thread.currentThread().interrupt();
             throw ex;
         }
         
         long stop = System.nanoTime();
-        int received = messagesReceived.get();
+        int received = consumer.getMessagesReceived();
         System.out.printf(
             "Messages received: %d\tExpected Messages: %d\tDiff: %d\tTime: %f%n",
             received,
