@@ -24,7 +24,7 @@ namespace GenerateRandomIntsFile
 
             [CommandOption("-d|--directory <DIRECTORY>")]
             [Description("The directory in which to save the file.")]
-            public string Directory { get; set; } = ".";
+            public string Directory { get; set; } = Path.GetTempPath();
         }
 
         private sealed class GenerateCommand : Command<Options>
