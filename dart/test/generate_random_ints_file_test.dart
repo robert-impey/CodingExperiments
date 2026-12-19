@@ -11,7 +11,7 @@ void main() {
     test("generates a small random integers file", () async {
       await expectCliOutput(
         _script,
-        ["-n", "1", "-m", "10", "-r", "10", "-d", "/tmp"],
+        ["-n", "1", "-m", "10", "-r", "10"],
         "",
       );
     });
@@ -35,14 +35,24 @@ void main() {
       }
     });
     test("parses all command line options", () {
+      final directory = Directory.systemTemp.path;
       final options = RandomIntsOptions.fromArguments(
-        ['-n', '-10', '-m', '10', '-r', '4', '-d', '/tmp'],
+        ['-n', '-10', '-m', '10', '-r', '4', '-d', directory],
         defaultDirectory: '/unused',
       );
       expect(options.min, -10);
       expect(options.max, 10);
       expect(options.number, 4);
-      expect(options.directory, '/tmp');
+      expect(options.directory, directory);
+    });
+    test("rejects a negative number", () {
+      expect(
+        () => RandomIntsOptions.fromArguments(
+          ['--number', '-1'],
+          defaultDirectory: Directory.systemTemp.path,
+        ),
+        throwsFormatException,
+      );
     });
     test("generates bounded lines to the requested file", () {
       final directory =

@@ -4,9 +4,19 @@ import 'package:dart_experiments/generate_random_ints_file.dart';
 
 void main(List<String> arguments) {
   try {
+    final defaultDirectory = Directory.systemTemp.path;
+    final parser = RandomIntsOptions.createParser(
+      defaultDirectory: defaultDirectory,
+    );
+    final results = parser.parse(arguments);
+    if (results['help'] as bool) {
+      stdout.writeln(parser.usage);
+      return;
+    }
+
     final options = RandomIntsOptions.fromArguments(
       arguments,
-      defaultDirectory: Directory.systemTemp.path,
+      defaultDirectory: defaultDirectory,
     );
     generateRandomIntsFile(
       min: options.min,

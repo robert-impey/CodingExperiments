@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:math';
+import 'package:args/args.dart';
 export 'dart:math' show Random;
 
 const int defaultMin = -2147483648;
@@ -19,48 +20,69 @@ class RandomIntsOptions {
     required this.directory,
   });
 
+  static ArgParser createParser({required String defaultDirectory}) {
+    return ArgParser()
+      ..addOption(
+        'min',
+        abbr: 'n',
+        defaultsTo: defaultMin.toString(),
+        help: 'The min random number.',
+      )
+      ..addOption(
+        'max',
+        abbr: 'm',
+        defaultsTo: defaultMax.toString(),
+        help: 'The max random number.',
+      )
+      ..addOption(
+        'number',
+        abbr: 'r',
+        defaultsTo: defaultNumber.toString(),
+        help: 'The number of numbers to generate.',
+      )
+      ..addOption(
+        'directory',
+        abbr: 'd',
+        defaultsTo: defaultDirectory,
+        help: 'The directory in which to save the file.',
+      )
+      ..addFlag(
+        'help',
+        abbr: 'h',
+        negatable: false,
+        help: 'Prints this usage information.',
+      );
+  }
+
   factory RandomIntsOptions.fromArguments(
     List<String> arguments, {
     required String defaultDirectory,
   }) {
-    var min = defaultMin;
-    var max = defaultMax;
-    var number = defaultNumber;
-    var directory = defaultDirectory;
+    final parser = createParser(defaultDirectory: defaultDirectory);
+    final results = parser.parse(arguments);
 
-    for (var i = 0; i < arguments.length; i++) {
-      final argument = arguments[i];
+    final min = int.tryParse(results['min'] as String);
+    final max = int.tryParse(results['max'] as String);
+    final number = int.tryParse(results['number'] as String);
 
-      String readValue(String option) {
-        if (i + 1 >= arguments.length) {
-          throw FormatException('Missing value for $option');
-        }
-        return arguments[++i];
-      }
-
-      switch (argument) {
-        case '-n':
-        case '--min':
-          min = int.parse(readValue(argument));
-        case '-m':
-        case '--max':
-          max = int.parse(readValue(argument));
-        case '-r':
-        case '--number':
-          number = int.parse(readValue(argument));
-        case '-d':
-        case '--directory':
-          directory = readValue(argument);
-        default:
-          throw FormatException('Unknown argument: $argument');
-      }
+    if (min == null) {
+      throw FormatException('Invalid integer for --min');
+    }
+    if (max == null) {
+      throw FormatException('Invalid integer for --max');
+    }
+    if (number == null) {
+      throw FormatException('Invalid integer for --number');
+    }
+    if (number < 0) {
+      throw FormatException('--number must not be negative');
     }
 
     return RandomIntsOptions(
       min: min,
       max: max,
       number: number,
-      directory: directory,
+      directory: results['directory'] as String,
     );
   }
 }
