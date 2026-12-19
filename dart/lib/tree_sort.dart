@@ -31,7 +31,7 @@ class Tree {
       }
 
       current = stack.removeLast();
-      collectedValues.add(current!.value);
+      collectedValues.add(current.value);
       current = current.right;
     }
 
