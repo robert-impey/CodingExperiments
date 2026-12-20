@@ -4,7 +4,6 @@ using Spectre.Console;
 using Spectre.Console.Cli;
 using System;
 using System.ComponentModel;
-using System.Globalization;
 using System.IO;
 using System.Threading;
 
@@ -153,14 +152,15 @@ internal class Program
             return 1;
         }
 
-        var numbers = new int[lines.Length];
-        for (var i = 0; i < lines.Length; i++)
+        int[] numbers;
+        try
         {
-            if (!int.TryParse(lines[i], NumberStyles.Integer, CultureInfo.InvariantCulture, out numbers[i]))
-            {
-                Console.Error.WriteLine($"Invalid integer on line {i + 1} of '{path}'.");
-                return 1;
-            }
+            numbers = IntegerInputParser.ParseLines(lines);
+        }
+        catch (FormatException exception)
+        {
+            Console.Error.WriteLine($"{exception.Message} of '{path}'.");
+            return 1;
         }
 
         var sorted = sorter.Sort(numbers);

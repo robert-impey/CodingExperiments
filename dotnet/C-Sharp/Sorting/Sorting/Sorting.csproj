@@ -11,6 +11,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Sorting.Test" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Sorting.Lib\Sorting.Lib.csproj" />
   </ItemGroup>
 
