@@ -80,6 +80,10 @@ internal class Program
                     sorter = new HeapSorter();
                     break;
 
+                case "tree":
+                    sorter = new TreeSorter();
+                    break;
+
                 default:
                     Console.WriteLine($"Unrecognised sorter - {settings.Algorithm}!");
                     return 1;

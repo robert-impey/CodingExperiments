@@ -13,6 +13,7 @@ internal static class AlgorithmChecker
         SameLength(intSorter);
         OutOfOrder(intSorter);
         ArePermutations(intSorter);
+        DuplicatesAndNegativeValues(intSorter);
     }
 
     private static void TestEmptyArray(IIntSorter intSorter)
@@ -61,6 +62,18 @@ internal static class AlgorithmChecker
         var sorted = intSorter.Sort(arrayForSorting);
 
         Lib.SortingChecker.ArePermutations(inputArray, sorted).ShouldBeTrue();
+    }
+
+    private static void DuplicatesAndNegativeValues(IIntSorter intSorter)
+    {
+        var inputArray = new[] { int.MaxValue, -2, 5, int.MinValue, -2, 0, 5 };
+        var arrayForSorting = new int[inputArray.Length];
+
+        Array.Copy(inputArray, 0, arrayForSorting, 0, inputArray.Length);
+
+        var sorted = intSorter.Sort(arrayForSorting);
+
+        sorted.ShouldBe(new[] { int.MinValue, -2, -2, 0, 5, 5, int.MaxValue });
     }
 
     private static int[] MakeRandomArray(int size = 5, int range = 10)
