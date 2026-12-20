@@ -1,8 +1,8 @@
 {
   "profiles": {
-    "StressTest": {
+    "Sort": {
       "commandName": "Project",
-      "commandLineArgs": "--algorithm insertion --size 1000 --runs 15000"
+      "commandLineArgs": "--algorithm tree --size 1000 --runs 15000"
     }
   }
 }
