@@ -2,6 +2,6 @@
     "dotnet.defaultSolution": "C-Sharp/FindReversedWords/FindReversedWords.sln",
     "dotnet.preferCSharpExtension": true,
     "java.compile.nullAnalysis.mode": "automatic",
-    "lmstudioCode.minContextLength": 16384,
+    "lmstudioCode.minContextLength": 65536,
     "java.configuration.updateBuildConfiguration": "automatic"
 }
