@@ -3,6 +3,10 @@
     "Sort": {
       "commandName": "Project",
       "commandLineArgs": "--algorithm tree --size 1000 --runs 15000"
+    },
+    "File": {
+      "commandName": "Project",
+      "commandLineArgs": "--algorithm tree --file C:\\Users\\rober\\AppData\\Local\\Temp\\rand_1_100_100.txt"
     }
   }
 }
