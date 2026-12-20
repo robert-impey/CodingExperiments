@@ -23,6 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Sorting\Sorting.csproj" />
     <ProjectReference Include="..\Sorting.Lib\Sorting.Lib.csproj" />
   </ItemGroup>
 

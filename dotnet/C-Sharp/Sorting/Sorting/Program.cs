@@ -4,6 +4,8 @@ using Spectre.Console;
 using Spectre.Console.Cli;
 using System;
 using System.ComponentModel;
+using System.Globalization;
+using System.IO;
 using System.Threading;
 
 namespace Sorting;
@@ -18,11 +20,15 @@ internal class Program
 
         [CommandOption("-s|--size <SIZE>")]
         [Description("The size of the array to sort.")]
-        public int Size { get; set; } = 1000;
+        public int? Size { get; set; }
 
         [CommandOption("-r|--range <RANGE>")]
         [Description("The range of integers in the random array.")]
-        public int Range { get; set; } = 1000;
+        public int? Range { get; set; }
+
+        [CommandOption("-f|--file <FILE>")]
+        [Description("A file containing integers to sort, one per line.")]
+        public string FilePath { get; set; }
 
         [CommandOption("-n|--runs <RUNS>")]
         [Description("The number of runs.")]
@@ -30,9 +36,17 @@ internal class Program
 
         public override ValidationResult Validate()
         {
-            return string.IsNullOrWhiteSpace(Algorithm)
-                ? ValidationResult.Error("The sorting algorithm to use is required.")
-                : ValidationResult.Success();
+            if (string.IsNullOrWhiteSpace(Algorithm))
+            {
+                return ValidationResult.Error("The sorting algorithm to use is required.");
+            }
+
+            if (FilePath is not null && (Size.HasValue || Range.HasValue))
+            {
+                return ValidationResult.Error("The file option cannot be used with size or range.");
+            }
+
+            return ValidationResult.Success();
         }
     }
 
@@ -72,7 +86,12 @@ internal class Program
                     return 1;
             }
 
-            StressTest(sorter, settings.Size, settings.Range, settings.Runs);
+            if (settings.FilePath is not null)
+            {
+                return SortFile(sorter, settings.FilePath);
+            }
+
+            StressTest(sorter, settings.Size ?? 1000, settings.Range ?? 1000, settings.Runs);
             return 0;
         }
 
@@ -114,5 +133,48 @@ internal class Program
                 Console.WriteLine($"{arraysSorted} Arrays Sorted");
             }
         }
+    }
+
+    private static int SortFile(IIntSorter sorter, string path)
+    {
+        string[] lines;
+        try
+        {
+            lines = File.ReadAllLines(path);
+        }
+        catch (IOException exception)
+        {
+            Console.Error.WriteLine($"Unable to read input file '{path}': {exception.Message}");
+            return 1;
+        }
+        catch (UnauthorizedAccessException exception)
+        {
+            Console.Error.WriteLine($"Unable to read input file '{path}': {exception.Message}");
+            return 1;
+        }
+
+        var numbers = new int[lines.Length];
+        for (var i = 0; i < lines.Length; i++)
+        {
+            if (!int.TryParse(lines[i], NumberStyles.Integer, CultureInfo.InvariantCulture, out numbers[i]))
+            {
+                Console.Error.WriteLine($"Invalid integer on line {i + 1} of '{path}'.");
+                return 1;
+            }
+        }
+
+        var sorted = sorter.Sort(numbers);
+        if (!SortingChecker.IsInOrder(sorted))
+        {
+            Console.Error.WriteLine("Array not sorted correctly!");
+            return 1;
+        }
+
+        foreach (var number in sorted)
+        {
+            Console.WriteLine(number);
+        }
+
+        return 0;
     }
 }
