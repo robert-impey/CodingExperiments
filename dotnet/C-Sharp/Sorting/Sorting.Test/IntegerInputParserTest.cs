@@ -1,5 +1,7 @@
+using System;
 using Sorting.Lib;
 using Sorting.Lib.Algorithms;
+using Shouldly;
 using Xunit;
 
 namespace Sorting.Test
@@ -11,23 +13,23 @@ namespace Sorting.Test
         {
             var numbers = IntegerInputParser.ParseLines(new[] { " 4 ", "-2", "0", "4" });
 
-            Assert.Equal(new[] { 4, -2, 0, 4 }, numbers);
-            Assert.Equal(new[] { -2, 0, 4, 4 }, new HeapSorter().Sort(numbers));
+            numbers.ShouldBe(new[] { 4, -2, 0, 4 });
+            new HeapSorter().Sort(numbers).ShouldBe(new[] { -2, 0, 4, 4 });
         }
 
         [Fact]
         public void ParseLines_ReportsInvalidLineNumber()
         {
-            var exception = Assert.Throws<System.FormatException>(
+            var exception = Should.Throw<FormatException>(
                 () => IntegerInputParser.ParseLines(new[] { "1", "not-an-integer" }));
 
-            Assert.Equal("Invalid integer on line 2", exception.Message);
+            exception.Message.ShouldBe("Invalid integer on line 2");
         }
 
         [Fact]
         public void ParseLines_ReturnsEmptyArrayForEmptyInput()
         {
-            Assert.Empty(IntegerInputParser.ParseLines(System.Array.Empty<string>()));
+            IntegerInputParser.ParseLines(Array.Empty<string>()).ShouldBeEmpty();
         }
     }
 }

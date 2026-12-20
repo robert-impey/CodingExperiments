@@ -1,3 +1,4 @@
+using Shouldly;
 using Xunit;
 
 namespace Sorting.Test
@@ -13,7 +14,7 @@ namespace Sorting.Test
                 FilePath = "input.txt"
             };
 
-            Assert.True(settings.Validate().Successful);
+            settings.Validate().Successful.ShouldBeTrue();
         }
 
         [Theory]
@@ -33,10 +34,9 @@ namespace Sorting.Test
 
             var validation = settings.Validate();
 
-            Assert.False(validation.Successful);
-            Assert.Equal(
-                "The file option cannot be used with size or range.",
-                validation.Message);
+            validation.Successful.ShouldBeFalse();
+            validation.Message.ShouldBe(
+                "The file option cannot be used with size or range.");
         }
     }
 }
