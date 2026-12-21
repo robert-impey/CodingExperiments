@@ -3,6 +3,7 @@ package com.robertimpey.springbootexp;
 import java.util.concurrent.Callable;
 
 import picocli.CommandLine.Command;
+import com.robertimpey.springbootexp.exponentials.ExponentialsCommand;
 
 @Command(name = "subcommands", subcommands = {
     FiveLCommand.class,
@@ -17,12 +18,13 @@ import picocli.CommandLine.Command;
     SumCommand.class,
     SwitchVsIfCommand.class,
     BlockingQueueCommand.class,
-    ConcurrentIncrDecrCommand.class
+    ConcurrentIncrDecrCommand.class,
+    ExponentialsCommand.class
 }, mixinStandardHelpOptions = true, description = "Subcommands for Java Experiments.")
 public class SubcommandsClasses implements Callable<Integer> {
     @Override
     public Integer call() throws Exception {
-        System.out.println("Subcommand needed: 'fivel', 'binary-search', 'tree-sort', 'gcd', 'sum-if-357', 'twelve-days-of-christmas', 'differencing', 'decimal-to-binary', 'micawber', 'sum', 'switch-vs-if', 'blocking-queue', 'concurrent-incr-decr'");
+        System.out.println("Subcommand needed: 'fivel', 'binary-search', 'tree-sort', 'gcd', 'sum-if-357', 'twelve-days-of-christmas', 'differencing', 'decimal-to-binary', 'micawber', 'sum', 'switch-vs-if', 'blocking-queue', 'concurrent-incr-decr', 'exponentials'");
         return 0;
     }
 }

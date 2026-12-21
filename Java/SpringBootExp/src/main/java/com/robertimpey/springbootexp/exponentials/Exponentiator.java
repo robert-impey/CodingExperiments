@@ -1,14 +1,8 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-package com.robertimpey.Exponentials;
+package com.robertimpey.springbootexp.exponentials;
 
 import java.math.BigDecimal;
+import java.math.MathContext;
 
-/**
- * @author Robert
- */
 public abstract class Exponentiator {
     public BigDecimal calculate(double base, int power) {
         if (power == 0) {
@@ -20,7 +14,7 @@ public abstract class Exponentiator {
         }
 
         if (power < 0) {
-            return BigDecimal.ONE.divide(calculate(base, power * -1));
+            return BigDecimal.ONE.divide(calculate(base, -power), MathContext.DECIMAL128);
         }
 
         return calculateOtherValues(base, power);
