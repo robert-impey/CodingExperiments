@@ -1,14 +1,7 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-package com.robertimpey.FarmyardPolymorphism;
+package com.robertimpey.springbootexp.farmyardpolymorphism;
 
-/**
- * @author robert
- */
 public class SwitchableAnimal {
-    String species;
+    private final String species;
 
     public SwitchableAnimal(String species) {
         this.species = species;

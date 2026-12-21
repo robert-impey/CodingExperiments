@@ -4,6 +4,7 @@ import java.util.concurrent.Callable;
 
 import picocli.CommandLine.Command;
 import com.robertimpey.springbootexp.exponentials.ExponentialsCommand;
+import com.robertimpey.springbootexp.farmyardpolymorphism.FarmyardPolymorphismCommand;
 
 @Command(name = "subcommands", subcommands = {
     FiveLCommand.class,
@@ -19,12 +20,13 @@ import com.robertimpey.springbootexp.exponentials.ExponentialsCommand;
     SwitchVsIfCommand.class,
     BlockingQueueCommand.class,
     ConcurrentIncrDecrCommand.class,
-    ExponentialsCommand.class
+    ExponentialsCommand.class,
+    FarmyardPolymorphismCommand.class
 }, mixinStandardHelpOptions = true, description = "Subcommands for Java Experiments.")
 public class SubcommandsClasses implements Callable<Integer> {
     @Override
     public Integer call() throws Exception {
-        System.out.println("Subcommand needed: 'fivel', 'binary-search', 'tree-sort', 'gcd', 'sum-if-357', 'twelve-days-of-christmas', 'differencing', 'decimal-to-binary', 'micawber', 'sum', 'switch-vs-if', 'blocking-queue', 'concurrent-incr-decr', 'exponentials'");
+        System.out.println("Subcommand needed: 'fivel', 'binary-search', 'tree-sort', 'gcd', 'sum-if-357', 'twelve-days-of-christmas', 'differencing', 'decimal-to-binary', 'micawber', 'sum', 'switch-vs-if', 'blocking-queue', 'concurrent-incr-decr', 'exponentials', 'farmyard-polymorphism'");
         return 0;
     }
 }

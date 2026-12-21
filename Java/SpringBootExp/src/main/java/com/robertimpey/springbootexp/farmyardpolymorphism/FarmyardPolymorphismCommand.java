@@ -1,21 +1,16 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-package com.robertimpey.FarmyardPolymorphism;
+package com.robertimpey.springbootexp.farmyardpolymorphism;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.concurrent.Callable;
 
-/**
- * @author robert
- */
-public class FarmyardPolymorphism {
+import picocli.CommandLine.Command;
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String[] args) {
+@Command(name = "farmyard-polymorphism", mixinStandardHelpOptions = true,
+        description = "Demonstrate switch-based and polymorphic animal behavior")
+public class FarmyardPolymorphismCommand implements Callable<Integer> {
+    @Override
+    public Integer call() {
         System.out.println("Doing it with a switch statement.");
         SwitchableAnimal aDog = new SwitchableAnimal("dog");
         SwitchableAnimal aCat = new SwitchableAnimal("cat");
@@ -28,14 +23,14 @@ public class FarmyardPolymorphism {
         }
 
         System.out.println("With polymorphism.");
-        List<Animal> animals;
-        animals = new LinkedList<>();
-
+        List<Animal> animals = new LinkedList<>();
         animals.add(new Cat());
         animals.add(new Dog());
 
         for (Animal animal : animals) {
             System.out.println(animal.speak());
         }
+
+        return 0;
     }
 }
