@@ -1,6 +1,4 @@
-package com.robertimpey.diff2sums;
-
-// See https://leetcode.com/problems/divisible-and-non-divisible-sums-difference/description
+package com.robertimpey.springbootexp.diff2sums;
 
 public class Solution {
     public int differenceOfSums(int n, int m) {
