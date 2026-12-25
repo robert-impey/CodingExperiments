@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Strings | List (Darwin)" type="DartCommandLineRunConfigurationType" factoryName="Dart Command Line Application">
+    <option name="arguments" value="list $USER_HOME$/Library/CloudStorage/OneDrive-Personal/data/british-english.txt" />
+    <option name="filePath" value="$PROJECT_DIR$/bin/strings.dart" />
+    <option name="workingDirectory" value="$PROJECT_DIR$" />
+    <method v="2" />
+  </configuration>
+</component>
