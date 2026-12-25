@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "2600"
+   LastUpgradeVersion = "2730"
    version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
@@ -15,7 +15,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "32BBB12C9D3C00506B726A4F"
+               BlueprintIdentifier = "5CBAF202575CDA6F671F64EF"
                BuildableName = "FromMathsToGenProg"
                BlueprintName = "FromMathsToGenProg"
                ReferencedContainer = "container:FromMathsToGenProg.xcodeproj">
@@ -45,7 +45,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "32BBB12C9D3C00506B726A4F"
+            BlueprintIdentifier = "5CBAF202575CDA6F671F64EF"
             BuildableName = "FromMathsToGenProg"
             BlueprintName = "FromMathsToGenProg"
             ReferencedContainer = "container:FromMathsToGenProg.xcodeproj">
@@ -62,7 +62,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "32BBB12C9D3C00506B726A4F"
+            BlueprintIdentifier = "5CBAF202575CDA6F671F64EF"
             BuildableName = "FromMathsToGenProg"
             BlueprintName = "FromMathsToGenProg"
             ReferencedContainer = "container:FromMathsToGenProg.xcodeproj">
