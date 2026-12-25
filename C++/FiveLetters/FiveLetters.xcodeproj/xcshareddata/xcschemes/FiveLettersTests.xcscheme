@@ -45,11 +45,19 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "0623B28972045349BBE2390C"
+            BlueprintIdentifier = "940E7EA594A97FBD1F9446F1"
             BuildableName = "FiveLettersTests"
             ReferencedContainer = "container:FiveLetters.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
+      <MacroExpansion>
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "0623B28972045349BBE2390C"
+            BuildableName = "FiveLettersTests"
+            ReferencedContainer = "container:FiveLetters.xcodeproj">
+         </BuildableReference>
+      </MacroExpansion>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"
@@ -66,6 +74,14 @@
             ReferencedContainer = "container:FiveLetters.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
+      <MacroExpansion>
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "0623B28972045349BBE2390C"
+            BuildableName = "FiveLettersTests"
+            ReferencedContainer = "container:FiveLetters.xcodeproj">
+         </BuildableReference>
+      </MacroExpansion>
    </ProfileAction>
    <AnalyzeAction
       buildConfiguration = "Debug">
