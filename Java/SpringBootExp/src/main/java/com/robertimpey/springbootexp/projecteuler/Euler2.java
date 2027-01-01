@@ -1,22 +1,10 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-package com.robertimpey.ProjectEuler;
+package com.robertimpey.springbootexp.projecteuler;
 
 import java.util.LinkedList;
 import java.util.List;
 
-/**
- * @author rimpey
- */
 public class Euler2 {
-
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
-        // Create the list of Fibonacci numbers that do not exceed four million.
         List<Integer> fibonacciNumbers = new LinkedList<>();
 
         int previousFibonacciNumber = 1;
@@ -33,7 +21,6 @@ public class Euler2 {
             fibonacciNumbers.add(currentFibonacciNumber);
         }
 
-        // Find the sum of the even numbered terms.
         int sum = 0;
         for (Integer fibonacciNumber : fibonacciNumbers) {
             if (fibonacciNumber % 2 == 0) {

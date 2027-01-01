@@ -22,12 +22,13 @@ import com.robertimpey.springbootexp.farmyardpolymorphism.FarmyardPolymorphismCo
     ConcurrentIncrDecrCommand.class,
     ExponentialsCommand.class,
     FarmyardPolymorphismCommand.class,
-    StringDecoratorDemoCommand.class
+    StringDecoratorDemoCommand.class,
+    EulerCommand.class
 }, mixinStandardHelpOptions = true, description = "Subcommands for Java Experiments.")
 public class SubcommandsClasses implements Callable<Integer> {
     @Override
     public Integer call() throws Exception {
-        System.out.println("Subcommand needed: 'fivel', 'binary-search', 'tree-sort', 'gcd', 'sum-if-357', 'twelve-days-of-christmas', 'differencing', 'decimal-to-binary', 'micawber', 'sum', 'switch-vs-if', 'blocking-queue', 'concurrent-incr-decr', 'exponentials', 'farmyard-polymorphism', 'string-decorator-demo'");
+        System.out.println("Subcommand needed: 'fivel', 'binary-search', 'tree-sort', 'gcd', 'sum-if-357', 'twelve-days-of-christmas', 'differencing', 'decimal-to-binary', 'micawber', 'sum', 'switch-vs-if', 'blocking-queue', 'concurrent-incr-decr', 'exponentials', 'farmyard-polymorphism', 'string-decorator-demo', 'euler'");
         return 0;
     }
 }
