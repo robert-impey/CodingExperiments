@@ -16,14 +16,14 @@ class ExponentialsCommandTest {
     void defaultArgumentsCalculatePowers() {
         String output = execute("exponentials");
 
-        assertEquals("2.000000 ^ 8 = 256.000000 = 256.000000 = 256.000000\n", output);
+        assertEquals("2.000000 ^ 8 = 256.000000 = 256.000000 = 256.000000" + System.lineSeparator(), output);
     }
 
     @Test
     void suppliedArgumentsCalculatePowers() {
         String output = execute("exponentials", "3", "-2");
 
-        assertEquals("3.000000 ^ -2 = 0.111111 = 0.111111 = 0.111111\n", output);
+        assertEquals("3.000000 ^ -2 = 0.111111 = 0.111111 = 0.111111" + System.lineSeparator(), output);
     }
 
     private static String execute(String... args) {

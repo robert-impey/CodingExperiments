@@ -40,12 +40,12 @@ class FarmyardPolymorphismTest {
         }
 
         assertEquals(
-                "Doing it with a switch statement.\n"
-                        + "Woof!\n"
-                        + "Meow!\n"
-                        + "With polymorphism.\n"
-                        + "Meow!\n"
-                        + "Woof!\n",
+                "Doing it with a switch statement." + System.lineSeparator()
+                        + "Woof!" + System.lineSeparator()
+                        + "Meow!" + System.lineSeparator()
+                        + "With polymorphism." + System.lineSeparator()
+                        + "Meow!" + System.lineSeparator()
+                        + "Woof!" + System.lineSeparator(),
                 output.toString(StandardCharsets.UTF_8));
     }
 }
