@@ -1,12 +1,5 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-package com.robertimpey.StringDecoratorDemo;
+package com.robertimpey.springbootexp.stringdecoratordemo;
 
-/**
- * @author robert
- */
 public class SimpleDecoratedString implements DecoratedString {
     private final String theString;
 
