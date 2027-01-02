@@ -19,35 +19,33 @@ public class EratosthenesBAPrimeGeneratorStrategy implements PrimeGeneratorStrat
         }
         List<Integer> primes = new LinkedList<>();
 
-        if (max > 0) {
-            // Create the list of integers as a boolean array
-            boolean[] candidatePrimes = new boolean[max + 1];
+        // Create the list of integers as a boolean array
+        boolean[] candidatePrimes = new boolean[max + 1];
 
-            for (int i = 2; i < candidatePrimes.length; i++) {
-                candidatePrimes[i] = true;
-            }
+        for (int i = 2; i < candidatePrimes.length; i++) {
+            candidatePrimes[i] = true;
+        }
 
-            // Sieve the integers
-            candidatePrimes[0] = false;
-            candidatePrimes[1] = false;
+        // Sieve the integers
+        candidatePrimes[0] = false;
+        candidatePrimes[1] = false;
 
-            int searchTo = (int) (Math.ceil(Math.sqrt(max)) + 1);
-            for (int i = 2; i < searchTo; i++) {
-                if (candidatePrimes[i]) {
-                    int j = 2 * i;
-                    while (j < candidatePrimes.length) {
-                        candidatePrimes[j] = false;
-                        j += i;
-                    }
+        int searchTo = (int) (Math.ceil(Math.sqrt(max)) + 1);
+        for (int i = 2; i < searchTo; i++) {
+            if (candidatePrimes[i]) {
+                int j = 2 * i;
+                while (j < candidatePrimes.length) {
+                    candidatePrimes[j] = false;
+                    j += i;
                 }
             }
+        }
 
-            // Convert the array of booleans to a list of integers.
+        // Convert the array of booleans to a list of integers.
 
-            for (int i = 0; i < candidatePrimes.length; i++) {
-                if (candidatePrimes[i]) {
-                    primes.add(i);
-                }
+        for (int i = 0; i < candidatePrimes.length; i++) {
+            if (candidatePrimes[i]) {
+                primes.add(i);
             }
         }
 
